@@ -24,3 +24,11 @@ data/ - used for pckg's info ( the pckg installs itself using pckg... so that's 
 docs_assets/ - assets for markdown docs, images / gifs etc
 src/ - pckg's source files
 dev/ - dev tools n' scripts for quickly testing stuff and other utility
+
+
+## NOTE ABOUT AI ASSITED CONTRIBUTIONS
+human-writen code is strongly preferred, and **REQUIRED** when making changes in pckg itself
+tho ai-assisted ( not fully ai-generated ) code is acceptable for small thing like: helper scripts as long as:
+- **you** personally reviewed and understand every line you submit.
+- **you** tested the changes yourself.
+- **you** don't dump large unreviewd AI-generated code.
