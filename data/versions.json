@@ -1,0 +1,7 @@
+{
+    "format":1,
+    "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/",
+    "versions":[
+        "main/data/pckg.json"
+    ]
+}
