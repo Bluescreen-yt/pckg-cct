@@ -12,11 +12,12 @@ function pckg.require_modules(base_path)
     pckg.pckg_info_parser = require(base_path.."/pckg_info_parser") --- pckg_info_parser module
     pckg.registry = require(base_path.."/registry") --- registry module
     pckg.config = require(base_path.."/config") --- config module
+    
+    pckg.utils.config = pckg.config -- add config to utils
 
     -- to do: replace this with for loop -bluescreen
 end
 
-pckg.utils.config = pckg.config -- add config to utils
 
 --- download files
 --- @param files table
