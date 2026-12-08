@@ -8,6 +8,7 @@ parser.pckg = { -- parsers for packages
         local result = {}
         
         result.type = pckg["type"] or "app"
+        result.note = pckg["note"] or ""
         result.version = pckg["version"] or "1.0.0-UNSPECIFIED"
 
         result.id = pckg["id"]

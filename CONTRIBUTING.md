@@ -27,7 +27,7 @@ dev/ - dev tools n' scripts for quickly testing stuff and other utility
 
 
 ## NOTE ABOUT AI ASSITED CONTRIBUTIONS
-human-writen code is strongly preferred, and **REQUIRED** when making changes in pckg itself
+human-writen code is strongly preferred, and **REQUIRED** when making changes in pckg itself or documentation related to it
 tho ai-assisted ( not fully ai-generated ) code is acceptable for small thing like: helper scripts as long as:
 - **you** personally reviewed and understand every line you submit.
 - **you** tested the changes yourself.

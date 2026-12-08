@@ -2,20 +2,19 @@ local pckg = {} --- pckg
 
 -- info about pckg
 pckg.version = "1.0.0" --- pckg version
- 
--- modules
-pckg.utils = require("utils") --- utils module
-pckg.const = require("const") --- const module
-pckg.pckg_info_parser = require("pckg_info_parser") --- pckg_info_parser module
-pckg.registry = require("registry") --- registry module
-pckg.config = require("config") --- config module
 
-if not pckg.utils then error("utils.lua not found!!!") end
-if not pckg.const then error("const.lua not found!!!") end
-if not pckg.pckg_info_parser then error("pckg_info_parser.lua not found!!!") end
-if not pckg.config then error("config.lua not found!!!") end
+function pckg.require_modules(base_path)
+    base_path = base_path or "/app/pckg"
 
--- to do: replace this with for loop -bluescreen
+    -- modules
+    pckg.utils = require(base_path.."/utils") --- utils module
+    pckg.const = require(base_path.."/const") --- const module
+    pckg.pckg_info_parser = require(base_path.."/pckg_info_parser") --- pckg_info_parser module
+    pckg.registry = require(base_path.."/registry") --- registry module
+    pckg.config = require(base_path.."/config") --- config module
+
+    -- to do: replace this with for loop -bluescreen
+end
 
 pckg.utils.config = pckg.config -- add config to utils
 
@@ -66,16 +65,20 @@ function pckg._download_files(files, wait_between_files, retries, wait_between_t
             ::file_download_failed:: -- skip incase couldn't download  file
 
             if try_again>0 then
-                pckg.utils.print_verbal(">  WAITING: "..wait_between_tries.." SECONDS")
-                sleep(wait_between_tries)
+                if wait_between_tries>0 then
+                    pckg.utils.print_verbal(">  WAITING: "..wait_between_tries.." SECONDS")
+                    sleep(wait_between_tries)
+                end
                 pckg.utils.print_verbal(">  RETRYING...")
             else
                 if failed then
                     pckg.utils.print_verbal(">  FAILED! OUT OF ATTEMPTS")
                     table.insert(errors, file)
                 end
-                pckg.utils.print_verbal(">  WAITING: "..wait_between_files.." SECONDS")
-                sleep(wait_between_files)
+                if wait_between_files>0 then
+                    pckg.utils.print_verbal(">  WAITING: "..wait_between_files.." SECONDS")
+                    sleep(wait_between_files)
+                end
             end
         end
     end
@@ -112,18 +115,44 @@ function pckg.install_from_pckg(package, wait_between_files, retries, wait_betwe
             end
         end
 
-        return err -- return errors
+        return false, err -- return errors
     end
 
     pckg._write_files(files) -- install downloaded files
     pckg.registry.register_installed(package) -- register package
 
+    return true
 end
 
--- TEST CODE
-local file = fs.open('tests/example_package.json', "r")
-local content = textutils.unserialiseJSON(file.readAll())
-file.close()
-pckg.install_from_pckg(pckg.pckg_info_parser.parse_pckg(content))
+
+--- install package from pckg.json
+--- @param url string
+function pckg.install_from_pckg_url(url, wait_between_files, retries, wait_between_tries)
+    local pckg_request = http.get(url) -- try making http request
+
+    if not pckg_request then -- if failed
+        pckg.utils.print_verbal("url request failred")
+        return nil, "failed request"
+    end
+
+    local package = pckg_request.readAll() -- read contents of request
+    pckg_request.close() -- close request
+    
+    local json, err = textutils.unserialiseJSON(package) -- convert json string into lua table
+
+    if not json then -- if json error
+        pckg.utils.print_verbal("invalid json")
+        return nil, "invalid json: "..err
+    end
+
+    local parsed, err = pckg.pckg_info_parser.parse_pckg(json) -- parse package
+    if not parsed then -- if error
+        pckg.utils.print_verbal("error parsing info about package")
+        return nil, err
+    end
+
+    return pckg.install_from_pckg(parsed, wait_between_files, retries, wait_between_tries)
+
+end
 
 return pckg
