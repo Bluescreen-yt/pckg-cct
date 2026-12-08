@@ -1,59 +1,53 @@
 local parser = {}
 
-parser.source_file = { -- parsers for sources file
-    [1]=function (source) -- format 1
-        local result = {}
-        result.name = source.name
-        result.packages = {}
-        for _, package in ipairs(source.packages) do
-            table.insert(source["base-url"]..package)
-        end
-        return result
-    end
-}
-
-parser.versions = { -- parsers for versions file
-    [1]=function (source) -- format 1
-        local result = {}
-        result.versions = {}
-        for _, version in ipairs(source.packages) do
-            table.insert(source["base-url"]..version)
-        end
-        return result
-    end
-}
 parser.pckg = { -- parsers for packages
-    [1]=function (source) -- format 1
-        local result = {}
+    [1]=function (pckg) -- format 1
 
-        result.versions = {}
-        for _, version in ipairs(source.packages) do
-            table.insert(source["base-url"]..version)
+        -- TO DO: add error handling -bluescreen
+    
+        local result = {}
+        
+        result.type = pckg["type"] or "app"
+        result.note = pckg["note"] or ""
+        result.version = pckg["version"] or "1.0.0-UNSPECIFIED"
+
+        result.id = pckg["id"]
+        if not result.id then
+            return nil, "pckg doesn't contain id"
+        end
+        result.format = pckg["format"]
+
+        local package_types_paths = {
+            app = "/app/",
+            lib = "/lib/",
+        }
+
+
+        local destinations = {
+            package_root=package_types_paths[result.type] .. result.id .. "/"
+        }
+
+        
+
+        result.files = {}
+        for _, file in ipairs(pckg["files"]) do
+            table.insert(
+                    result.files,
+                    {
+                        url=(pckg["base-url"] or "" )..file["url"],
+                        path=destinations[pckg["destination"] or "package_root" ] .. file["path"]
+                    }
+            )
         end
         return result
     end
 }
-
-
---- parse source file
-function parser.parse_source_file(source)
-    local func = parser.source_file[source.format]
-    if not func then print("Couldn't parse source in "..source.format.." format") end
-    return func()
-end
-
---- parse pckg versions
-function parser.parse_versions(pckg_versions)
-    local func = parser.versions[pckg_versions.format]
-    if not func then print("Couldn't parse versions list in "..pckg_versions.format.." format") end
-    return func()
-end
 
 --- parse package
 function parser.parse_pckg(pckg)
-    local func = parser.versions[pckg.format]
-    if not func then print("Couldn't parse versions list in "..pckg.format.." format") end
-    return func()
+    local func = parser.pckg[pckg.format]
+    if not func then print("Couldn't parse package in "..pckg.format.." format") end
+    return func(pckg)
 end
 
 return parser

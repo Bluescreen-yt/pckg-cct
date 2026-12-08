@@ -7,6 +7,9 @@ fi
 if [ -d "/tmp/pckg_test" ]; then
   rm -r /tmp/pckg_test
 fi
-mkdir -p /tmp/pckg_test/0/bin/pckg
-cp -r src/* /tmp/pckg_test/0/bin/pckg/
+mkdir -p /tmp/pckg_test/0/app/pckg
+mkdir -p /tmp/pckg_test/0/tests/
+cp -r src/* /tmp/pckg_test/0/app/pckg/
+cp -r tests/* /tmp/pckg_test/0/tests/
+cp install.lua /tmp/pckg_test/0/install.lua
 craftos -i 0 -C /tmp/pckg_test

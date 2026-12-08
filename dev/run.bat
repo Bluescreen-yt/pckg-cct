@@ -8,10 +8,10 @@ if errorlevel 1 (
 )
 
 set "PCKG_TEST_ROOT=%TEMP%\pckg_test_%RANDOM%_%RANDOM%"
-mkdir "%PCKG_TEST_ROOT%\0\bin\pckg"
+mkdir "%PCKG_TEST_ROOT%\0\app\pckg"
 if errorlevel 1 exit /b 1
 
-xcopy "%~dp0..\src\*" "%PCKG_TEST_ROOT%\0\bin\pckg" /E /I /Y >nul
+xcopy "%~dp0..\src\*" "%PCKG_TEST_ROOT%\0\app\pckg" /E /I /Y >nul
 if errorlevel 1 exit /b 1
 
 echo CraftOS-PC test directory: "%PCKG_TEST_ROOT%"

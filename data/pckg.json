@@ -1,38 +1,18 @@
 {
-    "name":"pckg",
-    "description":"simple package manager for cc:t",
-    "license":"MIT",
-    "display_version":"0.0.1",
-    "version_type":"stable",
-    "version_id":1,
-    "type":"software",
-    "author":"bluescreen",
     "format":1,
-    "tags":[
-        "util", 
-        "package-manager"
-    ],
-    "raw_base":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/src/",
+    "id":"pckg",
+    "version":"1.0.0",
+    "type":"app",
+    "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/src/",
     "files":[
-        {"file":"main.lua", "HASH":"NO HASH YET", "raw":"main.lua", "destination":"package_root", "preserve":false},
-        {"file":"run.lua", "HASH":"NO HASH YET", "raw":"run.lua", "destination":"package_root", "preserve":false}
+        { "path":"main.lua", "url":"main.lua", "destination":"package_root"},
+        { "path":"run.lua", "url":"run.lua", "destination":"package_root"},
+        { "path":"pckg_info_parser.lua", "url":"pckg_info_parser.lua", "destination":"package_root"},
+        { "path":"config.lua", "url":"config.lua", "destination":"package_root"},
+        { "path":"const.lua", "url":"const.lua", "destination":"package_root"},
+        { "path":"utils.lua", "url":"utils.lua", "destination":"package_root"},
+        { "path":"tools.lua", "url":"tools.lua", "destination":"package_root"},
+        { "path":"registry.lua", "url":"registry.lua", "destination":"package_root"}
     ],
-    "aliases":{
-        "pckg":"run.lua"
-    },
-    "note":"use 'pckg manual' for info on how to use pckg",
-    "dependencies":{
-        "semver":"1.0.0>="
-    },
-    "changelog":"initial release",
-    "hooks":{
-        "post_install_cmds":[],
-        "pre_install_cmds":[],
-
-        "post_upgrade_cmds":[],
-        "pre_upgrade_cmds":[],
-
-        "post_remove_cmds":[],
-        "pre_remove_cmds":[]
-    }
+    "note":"PCKG was installed succesfuly :p, run pckg help for more info"
 }

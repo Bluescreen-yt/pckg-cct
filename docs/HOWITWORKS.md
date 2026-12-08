@@ -1,9 +1,11 @@
 # Hello! THIS PAGE IS UNDER CONSTRUCTION
 this document is used to describe how the pckg works under the hood. <br>
-why make this document? well... it's easier to understand than code + neat quick designs
+why make this document? well... it's easier to understand than code + neat for quick designs
 
 ---
 
+
+<!-- 
 ## How does pckg find packages?
 
 1. From sources.txt ( a list of repos to find packages from)
@@ -44,3 +46,4 @@ flowchart LR
 
 
 ```
+ -->

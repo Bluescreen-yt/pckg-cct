@@ -1,53 +1,50 @@
--- wget run https://raw.githubusercontent.com/Bluescreen-yt/Package-manager-CC-T/refs/heads/main/install.lua
+-- wget run https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/install.lua
 
 local pckgCode
 local Branch = "main"
 
-if fs.exists("/bin/pckg") then
-    print("pckg is already installed! updating..")
-    pckgCode = fs.open("/bin/pckg/main.lua", "r")
+local files = {}
 
-    if not pckgCode then
-        print("failed to read existing pckg code! updating with online version..")
-        pckgCode = http.get("https://raw.githubusercontent.com/Bluescreen-yt/Package-manager-CC-T/refs/heads/"..Branch.."/main.lua")
+for _, file in ipairs( -- download modules and main.lua
+            {
+                "main",
+                "const",
+                "config",
+                "pckg_info_parser",
+                "registry",
+                "run",
+                "tools",
+                "utils",
+            }) do
+    
+    local file_url = "https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/"..Branch.."/src/"..file..".lua"
+    print("requesting file: "..file.." from: "..file_url)
+    local http_req = http.get(file_url)
+
+    if not http_req then
+        print("FAILED TO REQUEST")
+        return
     end
-else
-    pckgCode = http.get("https://raw.githubusercontent.com/Bluescreen-yt/Package-manager-CC-T/refs/heads/"..Branch.."/main.lua")
+    local content = http_req.readAll()
+    http_req.close()
+
+    local globals = setmetatable({require=function()end}, {__index=_G}) -- SOMEHOW works
+
+    local loaded = load(content, file, "t", globals)()
+    print("returned table? "..tostring(type(loaded)=="table"))
+    files[file] = loaded
+    print("saved to: files."..file)
+end
+
+files.utils.config = files.config
+for name, code in pairs(files) do -- inject modules into main
+    if not (name == "main") then
+        files["main"][name] = code
+    end
 end
 
 
-local pckg = load(pckgCode.readAll())
-pckgCode.close()
+local pckg = files["main"]
 
-pckg = pckg()
 
-pckg.init_enums()
-pckg.init_config()
-pckg.dbContent = { -- minimal db with pckg
-    ["pckg"]={
-        latest="X",
-        X="https://raw.githubusercontent.com/Bluescreen-yt/Package-manager-CC-T/refs/heads/"..Branch.."/pkg.json"
-
-    }
-}
-
-pckg.install("pckg", "X")
-shell.setAlias("pckg", "/bin/pckg/run.lua")
-print()
-pckg.header()
-print()
-print("pckg installed successfully! you can now use pckg")
-print("have fun using pckg :p")
-print()
-
-pckg.saveDB()
-
-if not fs.exists("/startup.lua") then
-    print("do you want to create a startup.lua file to automatically load aliases on startup? (y/n)")
-    local response = read()
-    if string.lower(response) == "y" then
-        shell.run("/bin/pckg/run.lua createStartupFile")
-    else
-        print("if you want to load aliases, run '/bin/pckg/run.lua loadAliases'")
-    end
-end 
+pckg.install_from_pckg_url("https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/"..Branch.."/data/pckg.json")
