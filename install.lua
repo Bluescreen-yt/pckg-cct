@@ -5,7 +5,7 @@ local Branch = "basic_install_functions"
 
 local files = {}
 
-for _, file in ipairs(
+for _, file in ipairs( -- download modules and main.lua
             {
                 "main",
                 "const",
@@ -28,14 +28,23 @@ for _, file in ipairs(
     local content = http_req.readAll()
     http_req.close()
 
-    local loaded = load(content)()
-    print("returned table? "..(type(loaded)=="table"))
+    local globals = setmetatable({require=function()end}, {__index=_G}) -- SOMEHOW works
+
+    local loaded = load(content, file, "t", globals)()
+    print("returned table? "..tostring(type(loaded)=="table"))
     files[file] = loaded
     print("saved to: files."..file)
 end
 
+files.utils.config = files.config
+for name, code in pairs(files) do -- inject modules into main
+    if not (name == "main") then
+        files["main"][name] = code
+    end
+end
 
 
 local pckg = files["main"]
+
 
 pckg.install_from_pckg_url("https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/"..Branch.."/data/pckg.json")

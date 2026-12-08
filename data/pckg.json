@@ -3,7 +3,7 @@
     "id":"pckg",
     "version":"1.0.0",
     "type":"app",
-    "base-url":"...",
+    "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/src/",
     "files":[
         { "path":"main.lua", "url":"main.lua", "destination":"package_root"},
         { "path":"run.lua", "url":"run.lua", "destination":"package_root"},
