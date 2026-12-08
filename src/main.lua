@@ -7,99 +7,123 @@ pckg.version = "1.0.0" --- pckg version
 pckg.utils = require("utils") --- utils module
 pckg.const = require("const") --- const module
 pckg.pckg_info_parser = require("pckg_info_parser") --- pckg_info_parser module
+pckg.registry = require("registry") --- registry module
+pckg.config = require("config") --- config module
 
 if not pckg.utils then error("utils.lua not found!!!") end
 if not pckg.const then error("const.lua not found!!!") end
 if not pckg.pckg_info_parser then error("pckg_info_parser.lua not found!!!") end
+if not pckg.config then error("config.lua not found!!!") end
 
--- registry
-pckg.registry = {} --- contains all avalible packages
+-- to do: replace this with for loop -bluescreen
 
--- config
-pckg.config = {} --- config
-pckg.config.root = "/" --- root path
+pckg.utils.config = pckg.config -- add config to utils
 
+--- download files
+--- @param files table
+function pckg._download_files(files, wait_between_files, retries, wait_between_tries)
+    retries = retries or 3
+    wait_between_tries = wait_between_tries or 5
+    wait_between_files = wait_between_files or 0
 
---- crawls sources
-function pckg._crawl_source(url)
-    local source_http = http.get(url) -- make get request
-    if not source_http then print("COUDLN'T REQUEST '"..url.."'!!! ") return end -- check if https request was valid
-    local source_content = source_http.readAll() -- save the contents of request
-    source_http.close() -- close the http request
+    local downloaded_files = {} -- succesfuly downloaded files
+    local errors = {} -- broken files / failed
 
-    local packages = pckg.pckg_info_parser.parse_source_file(textutils.unserializeJSON(source_content)) -- parse source file (core.json)
-    if not packages then print("Couldn't get list of packages") return end
-    packages = packages.packages -- get list of urls for packages
-    local crawlers = {} -- crawlers
-    
-    for _, versions_url in ipairs(packages) do -- for every package
-        table.insert(crawlers, function ()
-            local versions_http = http.get(versions_url)
-            if not versions_http then print("Error getting "..versions_url) return end
-            local versions_content = versions_http.readAll()
-            versions_http.close()
+    pckg.utils.print_verbal("Downloading files...")
+    for _, file in ipairs(files) do
+        local try_again = retries
 
-            local versions = pckg.pckg_info_parser.parse_versions(textutils.unserializeJSON(versions_content)) -- versions.json
-            for _, version_url in ipairs(versions) do
-                local version_http = http.get(version_url)
-                if not version_http then print("Error getting "..version_url) return end
-                local version_content = version_http.readAll() -- pckg.json
-                version_http.close()
+        while try_again>0 do -- simple retry system
+            try_again = try_again-1
 
-                local pckg_data = pckg.pckg_info_parser.parse_pckg(textutils.unserializeJSON(version_content))
-                if not pckg.registry[pckg_data.name] then pckg.registry[pckg_data.name] = {} end
+            local url = file["url"] -- url to file ( example: https://raw.github.com/user/smth/head/main/smth/main.lua )
+            local path = file["path"] -- path to file ( example: /lib/smth/main.lua )
+            local http_request = http.get(url) -- make http get request
+            local failed = false -- did this try failed?
+            local http_content
 
-                pckg.registry[pckg_data.name][pckg_data.version_number] = version_url -- save to registry
-                
+            pckg.utils.print_verbal("- downloading file: "..path.." from url: "..url)
+
+            if not http_request then
+                failed = true
+                pckg.utils.print_verbal(">  FAILED HTTP REQUEST")
+                goto file_download_failed
+            end -- if request is empty, skip
+
+            http_content = http_request.readAll() -- read request result
+            http_request.close() -- close http request
+
+            if not http_content then 
+                failed = true
+                pckg.utils.print_verbal(">  EMPTY RESULT")
+                goto file_download_failed
+            end -- if http_content is empty, skip
+
+            pckg.utils.print_verbal(">  file downloaded succesfuly")
+            downloaded_files[path] = http_content -- save the file in table
+            try_again = 0
+            
+            ::file_download_failed:: -- skip incase couldn't download  file
+
+            if try_again>0 then
+                pckg.utils.print_verbal(">  WAITING: "..wait_between_tries.." SECONDS")
+                sleep(wait_between_tries)
+                pckg.utils.print_verbal(">  RETRYING...")
+            else
+                if failed then
+                    pckg.utils.print_verbal(">  FAILED! OUT OF ATTEMPTS")
+                    table.insert(errors, file)
+                end
+                pckg.utils.print_verbal(">  WAITING: "..wait_between_files.." SECONDS")
+                sleep(wait_between_files)
             end
-        end)
+        end
     end
 
-    parallel.waitForAll(table.unpack(crawlers))
+    return downloaded_files, errors
 end
 
+--- writes files
+--- @param files table
+function pckg._write_files(files)
 
---- syncs registry
-function pckg.sync_registry()
-    -- sources.txt -> versions.json -> pckg.json
-
-    pckg.registry = {}
-    local sources_file = fs.open("/etc/pckg/sources.txt", 'r')
-    local crawlers = {}
-
-    while true do
-        local source = sources_file.readLine()
-        if not source then break end
-        table.insert(crawlers, function() pckg._crawl_source(source) end)
+    pckg.utils.print_verbal("writing files...")
+    for path, content in pairs(files) do
+        pckg.utils.print_verbal("- writing file: "..path)
+        local file = fs.open(path, "w")
+        file.write(content)
+        file.close()
+        pckg.utils.print_verbal(">  file writen succesfuly")
     end
-    sources_file.close()
-
-    parallel.waitForAll(table.unpack(crawlers))
-
 end
 
 
+--- install package from pckg.json
+--- @param package table
+function pckg.install_from_pckg(package, wait_between_files, retries, wait_between_tries)
+    local files, err = pckg._download_files(package.files, wait_between_files, retries, wait_between_tries) -- download files
 
---- requires package ( usefull for libs )
-function pckg.require(package)
-    
+    if #err>0 then -- check for errors
+        if pckg.config.verbal then -- error msg
+            print("There was error downloading files, aborting.") -- no need for utils.print_verbal cuz we alreay checked for config.verbal
+            print("Failed to download:")
+            for _, file in ipairs(err) do
+                print('> '..file["path"]..' from url: '..file["url"])
+            end
+        end
+
+        return err -- return errors
+    end
+
+    pckg._write_files(files) -- install downloaded files
+    pckg.registry.register_installed(package) -- register package
+
 end
 
---- requires package ( usefull for libs )
-function pckg.require(package)
-    
-end
-
---- requires package ( usefull for libs )
-function pckg.require(package)
-    
-end
-
---- requires package ( usefull for libs )
-function pckg.require(package)
-    
-end
-
-
+-- TEST CODE
+local file = fs.open('tests/example_package.json', "r")
+local content = textutils.unserialiseJSON(file.readAll())
+file.close()
+pckg.install_from_pckg(pckg.pckg_info_parser.parse_pckg(content))
 
 return pckg

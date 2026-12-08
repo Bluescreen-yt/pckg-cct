@@ -1,0 +1,17 @@
+{
+    "format":1,
+    "id":"pckg",
+    "version":"1.0.0",
+    "type":"app",
+    "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/src/",
+    "files":[
+        { "path":"main.lua", "url":"main.lua", "destination":"package_root"},
+        { "path":"run.lua", "url":"run.lua", "destination":"package_root"},
+        { "path":"pckg_info_parser.lua", "url":"pckg_info_parser.lua", "destination":"package_root"},
+        { "path":"config.lua", "url":"config.lua", "destination":"package_root"},
+        { "path":"const.lua", "url":"const.lua", "destination":"package_root"},
+        { "path":"utils.lua", "url":"utils.lua", "destination":"package_root"},
+        { "path":"tools.lua", "url":"tools.lua", "destination":"package_root"},
+        { "path":"registry.lua", "url":"registry.lua", "destination":"package_root"}
+    ]
+}
