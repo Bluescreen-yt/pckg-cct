@@ -1,7 +1,7 @@
 -- wget run https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/install.lua
 
 local pckgCode
-local Branch = "basic_install_functions"
+local Branch = "main"
 
 local files = {}
 
