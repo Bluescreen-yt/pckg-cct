@@ -159,7 +159,7 @@ end
 
 --- removes package
 function pckg.remove_from_pckg(package_id)
-    local pckg = pckg.registry.get_installed_by_id()
+    local package = pckg.registry.get_installed_by_id()
 
     for file in package.files do
         if fs.exists(file["path"]) and not file["preserve"] then
