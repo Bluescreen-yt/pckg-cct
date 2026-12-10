@@ -35,7 +35,8 @@ parser.pckg = { -- parsers for packages
                     result.files,
                     {
                         url=(pckg["base-url"] or "" )..file["url"],
-                        path=destinations[pckg["destination"] or "package_root" ] .. file["path"]
+                        path=destinations[pckg["destination"] or "package_root" ] .. file["path"],
+                        preserve=(file["preserve"] or false)
                     }
             )
         end

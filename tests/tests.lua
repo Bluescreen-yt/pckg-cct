@@ -1,4 +1,5 @@
 local pckg = require("/app/pckg/main")
+pckg.require_modules()
 errors = {}
 local function append_error(...)
     local error = ...
@@ -33,7 +34,7 @@ for _, file in ipairs(
 end
 
 fs.delete('/etc')
-pckg.install_from_pckg_url("https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/basic_install_functions/tests/example_package.json")
+pckg.install_from_pckg_url("https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/tests/example_package.json")
 
 if not fs.exists("/etc/pckg/pckg") then
     append_error("PCKG DID NOT INSTALL CORRECTLY! (from url) /etc/pckg/pckg is missing")

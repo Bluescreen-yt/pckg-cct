@@ -156,4 +156,16 @@ function pckg.install_from_pckg_url(url, wait_between_files, retries, wait_betwe
 
 end
 
+
+--- removes package
+function pckg.remove_from_pckg(package_id)
+    local pckg = pckg.registry.get_installed_by_id()
+
+    for file in package.files do
+        if fs.exists(file["path"]) and not file["preserve"] then
+            fs.delete(file["path"])
+        end
+    end
+end
+
 return pckg

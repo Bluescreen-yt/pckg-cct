@@ -2,7 +2,7 @@ local config = {}
 -- PLACEHOLDER.. to do: add actual logic -bluescreen
 
 
-config.verbal = true
+config.print_level = -1
 
 
 
