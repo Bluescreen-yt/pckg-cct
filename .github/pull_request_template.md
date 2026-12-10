@@ -5,30 +5,30 @@
 Please answer these questions:
 
 
-> ## type of PR:
-> - [ ] New feature.
-> - [ ] Bug fix
-> - [ ] Docs related change
-> - [ ] other ( write below )
-> ---
-> <!-- if other, write here -->
+## type of PR:
+- [ ] New feature.
+- [ ] Bug fix
+- [ ] Docs related change
+- [ ] other ( write below )
+ ---
+ <!-- if other, write here -->
 
-> ## what did this commit change? what did this PR fix or what new features did it add?
-> <!-- write here -->
+## what did this commit change? what did this PR fix or what new features did it add?
+ <!-- write here -->
 
-> ## Was this commit ai generated?
-> - [ ] Yes - fully ai generated.
-> - [ ] Yes - ai assisted. (I reviewed and undestand every like this PR changes. )
-> - [ ] No - 100% human.
+## Was this commit ai generated?
+- [ ] Yes - fully ai generated.
+- [ ] Yes - ai assisted. (I reviewed and undestand every like this PR changes. )
+- [ ] No - 100% human.
 
-> ## did this PR brought any breaking changes??
-> - [ ] Yes
-> - [ ] No
-> ---
-> <!-- if yes, write here -->
+## did this PR brought any breaking changes??
+- [ ] Yes
+- [ ] No
+ ---
+ <!-- if yes, write here -->
 
-> ## additional notes?
-> <!-- write here - this can be left empty. -->
+## additional notes?
+ <!-- write here - this can be left empty. -->
 
 > [!NOTE]
 > - [ ] i have fully tested the changes myself.
