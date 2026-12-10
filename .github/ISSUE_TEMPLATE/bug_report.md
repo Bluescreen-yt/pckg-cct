@@ -1,38 +1,26 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Report a bug
 title: ''
-labels: ''
+labels: 'bug'
 assignees: ''
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+## Did pckg inform you directly about it? if yes what was the error code?
+<!-- leave empty if no -->
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+## What's the issue?
+<!-- describe you'r issue -->
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+## How to reproduce?
+<!-- describe how can you reproduce the issue -->
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
+## Where did you run the pckg in?
+<!-- emulator (name and version), ingame (mod version, modloader ) or other (name version) -->
+<!-- pckg version or build -->
 
-**Additional context**
-Add any other context about the problem here.
+## Aditional notes?
+<!-- Not required -->
