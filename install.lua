@@ -12,7 +12,7 @@ for _, file in ipairs( -- download modules and main.lua
                 "config",
                 "pckg_info_parser",
                 "registry",
-                "run",
+                -- "run", not needed
                 "tools",
                 "utils",
             }) do
@@ -28,7 +28,7 @@ for _, file in ipairs( -- download modules and main.lua
     local content = http_req.readAll()
     http_req.close()
 
-    local globals = setmetatable({require=function()end}, {__index=_G}) -- SOMEHOW works
+    local globals = setmetatable({require=function()end}, {__index=_G}) -- SOMEHOW works gotta change later.
 
     local loaded = load(content, file, "t", globals)()
     print("returned table? "..tostring(type(loaded)=="table"))
