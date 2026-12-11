@@ -143,4 +143,7 @@ to use pckg as library you will need to require the `main.lua` from pckg ( most 
 > **THIS FUNCTION IS NOT IMPLEMENTED YET**
 
 
+<br><br>
 
+> [!TIP]
+> if you're intrested in learning how pckg works under the hood, check [HOWITWORKS.md](HOWITWORKS.md)
