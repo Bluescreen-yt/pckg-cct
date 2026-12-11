@@ -1,6 +1,7 @@
 > [!WARNING]
 > BEFORE MAKING PULL REQUEST MAKE SURE YOU'RE FAMILIAR WITH [CONTRIBUTING.md](CONTRIBUTING.md)
 
+<!-- IF this issue is related to a issue, please add "close #ISSUE_ID" under this line -->
 
 Please answer these questions:
 
