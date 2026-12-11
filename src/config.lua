@@ -6,7 +6,7 @@ config.print_level = -1
 
 
 
-function config.load()
+function config.load(path)
 end
 
 
