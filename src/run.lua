@@ -29,7 +29,7 @@ local function remove(...)
     local pckgs = ...
 
     for _, package in ipairs(pckgs) do
-        if not pckg.remove_from_pckg(package) then
+        if not pckg.remove_from_pckg_id(package) then
             print("Package: '"..package.."' not found!")
         end
     end

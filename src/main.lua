@@ -164,7 +164,8 @@ function pckg.remove_from_pckg_id(package_id)
         return nil, "not found"
     end
 
-    for file in package.files do
+    for _, file in ipairs(package.files) do
+        print("removing file:", textutils.serialiseJSON(file))
         if fs.exists(file["path"]) and not file["preserve"] then
             fs.delete(file["path"])
         end
