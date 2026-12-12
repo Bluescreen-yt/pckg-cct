@@ -1,4 +1,5 @@
 local pckg = require("main")
+pckg.require_modules()
 local args = { ... }
 
 local function manual()
@@ -20,11 +21,40 @@ local function manual()
 end
 
 
+local function remove(...)
+    local pckgs = ...
+    local found_all = true
+    local err = ""
+
+    for package in pckgs do
+        if not pckg.remove_from_pckg(package) then
+            print("Package: '"..package.."' not found!")
+        end
+    end
+end
+
+
+local function doctor(...)
+    local pckgs = ...
+    local found_all = true
+    local err = ""
+
+    for package in pckgs do
+        if not pckg.remove_from_pckg(package) then
+            print("Package: '"..package.."' not found!")
+        end
+    end
+end
+
+
+
 
 local function parse_command()
     -- PLACEHOLDER ( FOR TESTS )
     local commands = {
-        manual=function(...) manual() end
+        manual=function(...) manual() end,
+        remove=remove,
+        doctor=doctor
     }
 
     local cmd = commands[args[2]] or commands["manual"]

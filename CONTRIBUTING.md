@@ -18,6 +18,7 @@ if you need help with understanding how pckg works, please check [HOWITWORKS.md]
 
 # Useful tools:
 vs-code with [ComputerCraft Extension Pack](https://open-vsx.org/vscode/item?itemName=lemmmy.computercraft-extension-pack) and [craft-os pc](https://www.craftos-pc.cc/)
+craft-os pc is requried when running `dev/` scripts
 
 
 data/ - used for pckg's info ( the pckg installs itself using pckg... so that's why this folder is here)
