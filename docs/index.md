@@ -97,17 +97,29 @@ to use pckg as library you will need to require the `main.lua` from pckg ( most 
 
 
 
-## registry.remove_installed(pckg)
+## registry.remove_installed(pckg_id)
 - removes package from installed
-- **pckg**: ID of package
+- **pckg_id**: ID of package
 
 > [!IMPORTANT]
 > registry.remove_installed is helper function. shouldn't be called outside pckg
 
 
 
-## registry.get_list_installed_packages()
+## registry.list_installed_packages()
 - returns list of package_id that are installed
+
+
+
+## registry.get_installed_by_id(pckg_id)
+- returns pckg file using pckg_id
+- **pckg_id**: ID of package
+
+
+
+## registry.check_if_installed(pckg_id)
+- checks if package is installed
+- **pckg_id**: ID of package
 
 
 

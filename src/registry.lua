@@ -1,6 +1,6 @@
 local registry = {}
 
-registry.installed_path = "/etc/pckg/"
+registry.installed_path = "/etc/pckg/installed/"
 
 -- register new installed package
 function registry.register_installed(pckg)
@@ -22,7 +22,7 @@ function registry.remove_installed(pckg_id)
 end
 
 -- get list of installed packages
-function registry.get_list_installed_packages()
+function registry.list_installed_packages()
     return fs.list(registry.installed_path)
 end
 
