@@ -28,7 +28,7 @@ parser.pckg = { -- parsers for packages
         }
 
         
-        result.package_root = package_root
+        result.package_root = destinations["package_root"]
         result.files = {}
         for _, file in ipairs(pckg["files"]) do
             table.insert(
