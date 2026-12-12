@@ -6,11 +6,11 @@ utils.config = {}
 utils.pp_levels = {
     verbal=0,
     print=1,
-    error=2,
-    success=3,
-    warning=4
+    success=2,
+    warning=3,
+    error=4,
+    error_code=5,
 }
-
 
 
 
@@ -21,12 +21,14 @@ function utils.print_verbal(...)
 end
 
 
+-- data for pretty print
 utils.pp = {
-    [utils.pp_levels.verbal]={colors.gray, "*"},
-    [utils.pp_levels.print]={colors.white, ">"},
-    [utils.pp_levels.error]={colors.red, "X"},
-    [utils.pp_levels.success]={colors.lime, "~"},
-    [utils.pp_levels.warning]={colors.orange, "!"}
+    [utils.pp_levels.verbal]={colors.gray, "*"}, -- verbal
+    [utils.pp_levels.print]={colors.white, ">"}, -- print
+    [utils.pp_levels.error]={colors.red, "X"}, -- red
+    [utils.pp_levels.success]={colors.lime, "~"}, -- succes
+    [utils.pp_levels.warning]={colors.orange, "!"}, -- warning
+    [utils.pp_levels.success]={colors.red, "ERROR CODE"}, -- error code
 }
 
 
