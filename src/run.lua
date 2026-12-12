@@ -11,7 +11,11 @@ local function manual()
     print()
     -- print("pckg help (command) - will display information about specific pckg command")
     -- print("pckg help - will display all avalible command")
-    -- print("pckg install (package) - will install package")
+    print("pckg manual - will show this message")
+    print("pckg install (package) - will install package")
+    print("pckg remove (package) - will remove package")
+    -- print("pckg doctor - will check for any dangerous stuff, like dependcy missmatch, unused packages, etc")
+    print("pckg list - will display all installed packages")
     -- print("pckg install (source name)/(package) - will install package from specific source")
     -- print("pckg sync - will sync the registry with sources ( can take a while depending on internet )")
     print()
@@ -23,10 +27,8 @@ end
 
 local function remove(...)
     local pckgs = ...
-    local found_all = true
-    local err = ""
 
-    for package in pckgs do
+    for _, package in ipairs(pckgs) do
         if not pckg.remove_from_pckg(package) then
             print("Package: '"..package.."' not found!")
         end
@@ -34,14 +36,28 @@ local function remove(...)
 end
 
 
-local function doctor(...)
-    local pckgs = ...
-    local found_all = true
-    local err = ""
+local function list(...)
+    for _, package in ipairs(pckg.registry.list_installed_packages()) do
+        local package_data = pckg.registry.get_installed_by_id(package)
+        print(package, package_data.version)
+    end
+end
 
-    for package in pckgs do
-        if not pckg.remove_from_pckg(package) then
-            print("Package: '"..package.."' not found!")
+
+local function install(...)
+    local pckgs = ...
+
+    for _, package in ipairs(pckgs) do
+        if fs.exists(package) then
+            local file = fs.open(package, "r")
+            local content = file.readAll()
+            file.close()
+            local parsed = pckg.pckg_info_parser.parse_pckg(textutils.unserialiseJSON(content))
+            pckg.install_from_pckg(parsed)
+        else
+            local http_request = http.get(package)
+            if not http_request then print("pckg's package discovery design is still worked on.") print("the pckg does NOT support installing by pckg_id yet.") print("please provide pckg file or url link to one.") return end
+            pckg.install_from_pckg_url(package)
         end
     end
 end
@@ -54,11 +70,14 @@ local function parse_command()
     local commands = {
         manual=function(...) manual() end,
         remove=remove,
-        doctor=doctor
+        install=install,
+        list=list
     }
-
-    local cmd = commands[args[2]] or commands["manual"]
-    local cmd_args = {table.unpack(args, 3, #args)}
+    local cmd = commands[args[1]] or commands["manual"]
+    local cmd_args = {table.unpack(args, 2, #args)}
+    print(textutils.serialiseJSON(args))
+    print(args[1])
+    print(args[0])
 
     cmd(cmd_args)
 
