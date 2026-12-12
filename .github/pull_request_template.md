@@ -32,4 +32,9 @@ Please answer these questions:
  <!-- write here - this can be left empty. -->
 
 > [!NOTE]
-> - [ ] i have fully tested the changes myself.
+> - [ ] i have fully tested the changes myself. <!-- REQUIRED FOR CHANGES RELATED TO CODE -->
+> 
+> select how were the changes tested:
+> - [ ] Emulator `emulator`-`version` <!-- if you tested changes using Emulator please state versions and name of emulator -->
+> - [ ] In game `modloader`-`version` AND `modname`-`version` <!-- if you tested changes INGAME please state versions and names of both modloader and mod you used for testing -->
+> - [ ] Other <!-- if you tested changes in other way, please share how -->
