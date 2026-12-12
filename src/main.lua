@@ -158,8 +158,11 @@ end
 
 
 --- removes package
-function pckg.remove_from_pckg(package_id)
-    local package = pckg.registry.get_installed_by_id()
+function pckg.remove_from_pckg_id(package_id)
+    local package = pckg.registry.get_installed_by_id(package_id)
+    if not package then
+        return nil, "not found"
+    end
 
     for file in package.files do
         if fs.exists(file["path"]) and not file["preserve"] then
@@ -168,6 +171,8 @@ function pckg.remove_from_pckg(package_id)
     end
 
     pckg.registry.remove_installed(package_id)
+  
+    return true
 end
 
 return pckg

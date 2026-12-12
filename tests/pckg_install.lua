@@ -61,3 +61,6 @@ print("TOTAL ERRORS: "..#errors)
 for _, err in ipairs(errors) do
     print(err)
 end
+if #errors==0 then
+    print("pckg install is alright!")
+end

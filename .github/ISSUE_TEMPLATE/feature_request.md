@@ -1,20 +1,16 @@
 ---
-name: Feature request
-about: Suggest an idea for this project
+name: Feature / task
+about: new command, flag, improvment
 title: ''
-labels: ''
+labels: 'enhancement'
 assignees: ''
-
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## Goal:
+<!-- Describe the goal of feature / task, (for example: the goal of this feature would be to improve speed of downloading packages ) -->
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+## Proposed solution:
+<!-- Not required. here you can write idea for solution, for example: make downloads concurent -->
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
-
-**Additional context**
-Add any other context or screenshots about the feature request here.
+## Additional notes:
+ <!-- not required. -->
