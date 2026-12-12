@@ -75,9 +75,6 @@ local function parse_command()
     }
     local cmd = commands[args[1]] or commands["manual"]
     local cmd_args = {table.unpack(args, 2, #args)}
-    print(textutils.serialiseJSON(args))
-    print(args[1])
-    print(args[0])
 
     cmd(cmd_args)
 
