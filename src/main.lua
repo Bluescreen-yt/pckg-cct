@@ -166,6 +166,8 @@ function pckg.remove_from_pckg(package_id)
             fs.delete(file["path"])
         end
     end
+
+    pckg.registry.remove_installed(package_id)
 end
 
 return pckg

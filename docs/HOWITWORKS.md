@@ -1,49 +1,27 @@
-# Hello! THIS PAGE IS UNDER CONSTRUCTION
-this document is used to describe how the pckg works under the hood. <br>
-why make this document? well... it's easier to understand than code + neat for quick designs
+# PCKG - docs: how it works
 
----
-
-
-<!-- 
-## How does pckg find packages?
-
-1. From sources.txt ( a list of repos to find packages from)
-2. versions.json ( list of versions )
-3. pckg.json ( metadata about package )
-
-```mermaid
----
-title: Process of finding packages
----
-flowchart LR
-
-    subgraph local
-        internaldb[(registry of packages)]
-        pckg[PCKG]
-        sources[Sources.txt]
-    end
-
-    subgraph cloud
-        repo[(Repository)]
-        versions[(versions.json)]
-        package(pckg.json)
-    end
-
-    pckg -. 1 Read file line by line.-> sources
-    sources -. 2 List of repos.-> pckg
-
-    pckg -. 3 get request .-> repo
-    repo -. 4 list of versions .-> pckg
-
-    pckg -. 5 get request .-> versions
-    versions -. 6 json list of versions .-> pckg
-
-    pckg -. 7 get request .-> package
-    package -. 8 json with data about package .-> pckg
-
-    pckg -. 9 json with data about package .-> internaldb
+# Self install ( install.lua )
+1. Installation begins with fetching every required module / file and loading it using the `load()` function
+2. then injecting every module into pckg
+3. and then running pckg.install_from_pckg_url() with link to pckg.json from main branch
+- in short terms: install.lua fetches and runs pckg from internet, then makes pckg install package from url ( pckg.json in main branch ) localy
 
 
-```
- -->
+
+
+# Installing package ( pckg )
+1. first pckg downloads files using `_download_files()` function
+2. then checks if there was any errors while downloading
+3. after that pckg writes downloaded files into respective paths using the `_write_files()` function
+4. pckg registers newly installed package
+
+
+
+
+# Removing package ( pckg )
+1. First pckg gets installed package pckg file from registry
+2. for each file mentioned in it that had preserve key set to false will try to delete it
+3. unregister package from registry
+
+> [!CAUTION]
+> **THIS FUNCTION IS NOT FULLY IMPLEMENTED YET**
