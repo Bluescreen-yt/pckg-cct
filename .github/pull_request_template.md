@@ -11,7 +11,6 @@ Please answer these questions:
 - [ ] Bug fix
 - [ ] Docs related change
 - [ ] other ( write below )
- ---
  <!-- if other, write here -->
 
 ## what did this commit change? what did this PR fix or what new features did it add?
@@ -25,7 +24,6 @@ Please answer these questions:
 ## did this PR brought any breaking changes??
 - [ ] Yes
 - [ ] No
- ---
  <!-- if yes, write here -->
 
 ## additional notes?
