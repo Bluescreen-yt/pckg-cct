@@ -165,12 +165,13 @@ function pckg.remove_from_pckg_id(package_id)
     end
 
     for _, file in ipairs(package.files) do
-        print("removing file:", textutils.serialiseJSON(file))
+        pckg.utils.print_verbal("removing file:", textutils.serialiseJSON(file))
         if fs.exists(file["path"]) and not file["preserve"] then
             fs.delete(file["path"])
         end
     end
 
+    fs.delete(package.package_root)
     pckg.registry.remove_installed(package_id)
   
     return true
