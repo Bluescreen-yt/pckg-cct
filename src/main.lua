@@ -171,6 +171,7 @@ function pckg.remove_from_pckg_id(package_id)
     end
 
     pckg.registry.remove_installed(package_id)
+  
     return true
 end
 
