@@ -24,6 +24,16 @@ function pckg.apply_aliases_from_pckg(package)
     pckg.utils.print_verbal("applying aliases")
     for alias, file in pairs(package["aliases"] or {}) do
         pckg.utils.print_verbal("applying alias: "..alias.." for file: "..file)
+        shell.setAlias(alias, file)
+    end
+end
+
+
+--- removes aliases from pckg file
+function pckg.remove_aliases_from_pckg(package)
+    pckg.utils.print_verbal("applying aliases")
+    for alias, file in pairs(package["aliases"] or {}) do
+        pckg.utils.print_verbal("removing alias: "..alias.." for file: "..file)
         shell.clearAlias(alias)
     end
 end
@@ -202,9 +212,7 @@ function pckg.remove_from_pckg_id(package_id, remove_aliases)
     pckg.registry.remove_installed(package_id)
     
     if remove_aliases then
-        for alias, path in pairs(package.aliases) do
-            shell.setAlias(alias, nil)
-        end
+        pckg.remove_aliases_from_pckg(package)
     end
 
 

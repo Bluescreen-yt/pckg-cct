@@ -47,4 +47,4 @@ end
 local pckg = files["main"]
 
 
-pckg.install_from_pckg_url("https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/"..Branch.."/pckg.json")
+pckg.install_from_pckg_url("https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/"..Branch.."/pckg.pckg")
