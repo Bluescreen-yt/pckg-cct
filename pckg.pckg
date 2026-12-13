@@ -3,6 +3,8 @@
     "id":"pckg",
     "version":"1.0.0",
     "type":"app",
+    "license":"MIT license",
+    "author":"Bluescreen-dev",
     "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/src/",
     "files":[
         { "path":"main.lua", "url":"main.lua", "destination":"package_root"},

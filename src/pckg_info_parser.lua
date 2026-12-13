@@ -11,6 +11,9 @@ parser.pckg = { -- parsers for packages
         result.note = pckg["note"] or ""
         result.version = pckg["version"] or "0.0.0-UNSPECIFIED"
 
+        result.author = pckg["author"] or "UNKOWN"
+        result.license = pckg["license"] or "UNKOWN"
+
         result.id = pckg["id"]
         if not result.id then
             return nil, "pckg doesn't contain id"
