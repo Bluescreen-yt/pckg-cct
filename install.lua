@@ -29,6 +29,8 @@ for _, file in ipairs( -- download modules and main.lua
     http_req.close()
 
     local globals = setmetatable({require=function()end}, {__index=_G}) -- SOMEHOW works gotta change later.
+    globals.shell = {}
+    globals.shell.setAlias = shell.setAlias
 
     local loaded = load(content, file, "t", globals)()
     print("returned table? "..tostring(type(loaded)=="table"))
