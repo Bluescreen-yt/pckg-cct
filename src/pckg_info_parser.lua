@@ -11,11 +11,11 @@ parser.pckg = { -- parsers for packages
         result.note = pckg["note"] or ""
         result.version = pckg["version"] or "1.0.0-UNSPECIFIED"
 
-        result.id = pckg["id"]
+        result.id = pckg["id"] or "0.0.0-NOTSPECIFIED"
         if not result.id then
             return nil, "pckg doesn't contain id"
         end
-        result.format = pckg["format"]
+        result.format = pckg["format"] -- there is no way this will be nil.
 
         local package_types_paths = {
             app = "/app/",
@@ -24,22 +24,44 @@ parser.pckg = { -- parsers for packages
 
 
         local destinations = {
-            package_root=fs.combine(package_types_paths[result.type], result.id)
+            package_root=fs.combine(package_types_paths[result.type], result.id),
+            package_config=fs.combine("/config", result.id),
+            package_etc=fs.combine("/etc", result.id),
+            startup="/startup", -- to do: make custom startup function that runs startup file from packages in order ( for organisation purpose and managment)
+            root="/",
         }
 
         
-        result.package_root = destinations["package_root"]
+        result.package_root = destinations["package_root"] -- root folder of package
+        result.reboot_required = pckg["reboot_reqired"] or false
+
+        result.aliases = {}
+
         result.files = {}
-        for _, file in ipairs(pckg["files"]) do
+        for _, file in ipairs(pckg["files"] or {}) do
+            local preserve = (file["preserve"] or false)
+            local path = fs.combine(destinations[file["destination"] or "package_root" ], file["path"])
+            local url = (pckg["base-url"] or "" )..file["url"]
+            local alias =  file["alias"] or false
+            if alias then
+                result.aliases[alias] = path
+            end
+            
+            if file[destinations]=="startup" or file[destinations]=="root" then
+                preserve = false -- overide for startup and root, to-do: add this as setting in config
+            end
+
             table.insert(
                     result.files,
                     {
-                        url=(pckg["base-url"] or "" )..file["url"],
-                        path=fs.combine(destinations[pckg["destination"] or "package_root" ], file["path"]),
-                        preserve=(file["preserve"] or false)
+                        url=url,
+                        path=path,
+                        preserve=preserve
                     }
             )
         end
+
+
         return result
     end
 }

@@ -28,7 +28,7 @@ utils.pp = {
     [utils.pp_levels.error]={colors.red, "X"}, -- red
     [utils.pp_levels.success]={colors.lime, "~"}, -- succes
     [utils.pp_levels.warning]={colors.orange, "!"}, -- warning
-    [utils.pp_levels.success]={colors.red, "ERROR CODE"}, -- error code
+    [utils.pp_levels.error_code]={colors.red, "ERROR CODE"}, -- error code
 }
 
 

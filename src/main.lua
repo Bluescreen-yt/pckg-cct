@@ -19,6 +19,17 @@ function pckg.require_modules(base_path)
 end
 
 
+--- applied aliases from pckg file
+function pckg.apply_aliases_from_pckg(package)
+    pckg.utils.print_verbal("applying aliases")
+    for alias, file in pairs(package["aliases"] or {}) do
+        pckg.utils.print_verbal("applying alias: "..alias.." for file: "..file)
+        shell.clearAlias(alias)
+    end
+end
+
+
+
 --- download files
 --- @param files table
 function pckg._download_files(files, wait_between_files, retries, wait_between_tries)
@@ -104,12 +115,15 @@ end
 
 --- install package from pckg.json
 --- @param package table
-function pckg.install_from_pckg(package, wait_between_files, retries, wait_between_tries)
+function pckg.install_from_pckg(package, apply_alias, wait_between_files, retries, wait_between_tries)
     local files, err = pckg._download_files(package.files, wait_between_files, retries, wait_between_tries) -- download files
+    if not (type(apply_alias)=="boolean") then
+        apply_alias = true
+    end
 
     if #err>0 then -- check for errors
-        if pckg.config.verbal then -- error msg
-            print("There was error downloading files, aborting.") -- no need for utils.print_verbal cuz we alreay checked for config.verbal
+        if pckg.config.print_level<0 then -- error msg
+            print("There was error downloading files, aborting.") -- no need for utils.print_verbal cuz we alreay checked for print level
             print("Failed to download:")
             for _, file in ipairs(err) do
                 print('> '..file["path"]..' from url: '..file["url"])
@@ -122,13 +136,22 @@ function pckg.install_from_pckg(package, wait_between_files, retries, wait_betwe
     pckg._write_files(files) -- install downloaded files
     pckg.registry.register_installed(package) -- register package
 
+    if package["reboot_required"] then
+        pckg.utils.print_verbal("reboot is required!")
+    end
+
+
+    if apply_alias then
+        pckg.apply_aliases_from_pckg(package)
+    end
+
     return true
 end
 
 
 --- install package from pckg.json
 --- @param url string
-function pckg.install_from_pckg_url(url, wait_between_files, retries, wait_between_tries)
+function pckg.install_from_pckg_url(url, apply_alias, wait_between_files, retries, wait_between_tries) -- might later change arguments into named ones using table or something so it looks somewhat readable
     local pckg_request = http.get(url) -- try making http request
 
     if not pckg_request then -- if failed
@@ -152,13 +175,17 @@ function pckg.install_from_pckg_url(url, wait_between_files, retries, wait_betwe
         return nil, err
     end
 
-    return pckg.install_from_pckg(parsed, wait_between_files, retries, wait_between_tries)
+    return pckg.install_from_pckg(parsed, apply_alias, reboot, wait_between_files, retries, wait_between_tries)
 
 end
 
 
 --- removes package
-function pckg.remove_from_pckg_id(package_id)
+function pckg.remove_from_pckg_id(package_id, remove_aliases)
+    if not (type(remove_aliases)=="boolean") then
+        remove_aliases = true
+    end
+
     local package = pckg.registry.get_installed_by_id(package_id)
     if not package then
         return nil, "not found"
@@ -173,7 +200,14 @@ function pckg.remove_from_pckg_id(package_id)
 
     fs.delete(package.package_root)
     pckg.registry.remove_installed(package_id)
-  
+    
+    if remove_aliases then
+        for alias, path in pairs(package.aliases) do
+            shell.setAlias(alias, nil)
+        end
+    end
+
+
     return true
 end
 
