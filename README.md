@@ -16,10 +16,10 @@ check [CONTRIBUTING.md](CONTRIBUTING.md) if you're intrested in helping out
 
 ---
 # Installation
-pinestore: 
+[pinestore](https://pinestore.cc/projects/288/pckg): 
 
 ```
-wget run https://pinestore.cc/d/psi/216
+wget run https://pinestore.cc/d/288
 ```
 
 from github: 
