@@ -9,9 +9,9 @@ parser.pckg = { -- parsers for packages
         
         result.type = pckg["type"] or "app"
         result.note = pckg["note"] or ""
-        result.version = pckg["version"] or "1.0.0-UNSPECIFIED"
+        result.version = pckg["version"] or "0.0.0-UNSPECIFIED"
 
-        result.id = pckg["id"] or "0.0.0-NOTSPECIFIED"
+        result.id = pckg["id"]
         if not result.id then
             return nil, "pckg doesn't contain id"
         end
