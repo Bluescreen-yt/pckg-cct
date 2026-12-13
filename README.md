@@ -15,4 +15,11 @@
 check [CONTRIBUTING.md](CONTRIBUTING.md) if you're intrested in helping out
 
 ---
+# Installation
+pinestore: 
+```wget run https://pinestore.cc/d/psi/216```
+from github: 
+```wget run https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/install.lua```
+
+---
 report any bugs / issues / idea in github issues.
