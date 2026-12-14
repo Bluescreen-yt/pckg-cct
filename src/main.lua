@@ -185,7 +185,7 @@ function pckg.install_from_pckg_url(url, apply_alias, wait_between_files, retrie
         return nil, err
     end
 
-    return pckg.install_from_pckg(parsed, apply_alias, reboot, wait_between_files, retries, wait_between_tries)
+    return pckg.install_from_pckg(parsed, apply_alias, wait_between_files, retries, wait_between_tries)
 
 end
 
