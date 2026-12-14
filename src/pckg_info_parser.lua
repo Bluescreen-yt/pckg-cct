@@ -50,7 +50,7 @@ parser.pckg = { -- parsers for packages
                 result.aliases[alias] = path
             end
             
-            if file[destinations]=="startup" or file[destinations]=="root" then
+            if file["destinations"]=="startup" or file[destinations]=="root" then
                 preserve = false -- overide for startup and root, to-do: add this as setting in config
             end
 
