@@ -31,7 +31,7 @@ end
 
 --- removes aliases from pckg file
 function pckg.remove_aliases_from_pckg(package)
-    pckg.utils.print_verbal("applying aliases")
+    pckg.utils.print_verbal("removing aliases")
     for alias, file in pairs(package["aliases"] or {}) do
         pckg.utils.print_verbal("removing alias: "..alias.." for file: "..file)
         shell.clearAlias(alias)
