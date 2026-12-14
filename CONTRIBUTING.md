@@ -13,6 +13,7 @@ git branch <feature name> OR git checkout -b <feature name>
 ```
 3. Test your changes
 4. If everything is alright make pull request to this repository
+if you're trying to solve a [issue](https://github.com/Bluescreen-yt/pckg-cct/issues) please leave short comment on it, so others know someone is working on it.
 
 if you need help with understanding how pckg works, please check [HOWITWORKS.md](HOWITWORKS.md)
 
