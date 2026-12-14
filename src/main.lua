@@ -24,7 +24,7 @@ function pckg.apply_aliases_from_pckg(package)
     pckg.utils.print_verbal("applying aliases")
     for alias, file in pairs(package["aliases"] or {}) do
         pckg.utils.print_verbal("applying alias: "..alias.." for file: "..file)
-        shell.setAlias(alias, file)
+        shell.setAlias(alias, "/"..file)
     end
 end
 
