@@ -29,7 +29,7 @@ example of pckg file is:
 - `path` - path to file relative to destination <br>
 - `url` - url to file ( base-url+url ) <br>
 - `destination` - destination of file ( **package_root**, **package_config**, **package_etc**, **startup**, root ) ( default: package_root ) <br>
-- `aliases` - alias for file<br>
+- `alias` - alias for file<br>
 - `preserve` - should file stay when removing package ( default: false ) <br>
 `reboot_required` - boolean value, if reboot is required after installing the package
 `note` - additional note to print after installing

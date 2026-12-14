@@ -36,7 +36,7 @@ parser.pckg = { -- parsers for packages
 
         
         result.package_root = destinations["package_root"] -- root folder of package
-        result.reboot_required = pckg["reboot_reqired"] or false
+        result.reboot_required = pckg["reboot_required"] or false
 
         result.aliases = {}
 
