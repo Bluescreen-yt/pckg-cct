@@ -22,7 +22,7 @@ example of pckg file is:
 <!-- TO DO LATER, MAKE THIS A TABLE -->
 `format` - version of pckg format <br>
 `id` -  name / id of your package <br>
-`version` - version of your package ( PLEASE FOLLOW SEMVER ) <br>
+`version` - version of your package ( PLEASE FOLLOW [SEMVER 2.0.0](https://semver.org/spec/v2.0.0.html). in short: MAJOR.MINOR.PATCH-RELEASE+BUILD where -RELEASE and +BUILD is optional ) <br>
 `type` - type of your package ( **app**, **lib** ) ( default: app ) <br>
 `base-url` - base url to your package ( it's here just to save you'r time and make pckg file more readable ) and requires `/` at end <br>
 `files` - list of files <br>
