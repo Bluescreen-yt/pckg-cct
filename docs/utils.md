@@ -13,4 +13,4 @@
 
 
 > [!NOTE]
-> Fun fact:
+> Fun fact: pckg was originaly made in only single file containing, right before 4th rewrite main.lua contained 830 lines of code.
