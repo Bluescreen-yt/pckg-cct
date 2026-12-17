@@ -71,6 +71,7 @@ parser.pckg = { -- parsers for packages
 
 --- parse package
 function parser.parse_pckg(pckg)
+    if not pckg.format then return nil, "invalid pckg" end
     local func = parser.pckg[pckg.format]
     if not func then print("Couldn't parse package in "..pckg.format.." format") end
     return func(pckg)
