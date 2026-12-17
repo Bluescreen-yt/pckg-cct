@@ -1,9 +1,10 @@
 # PCKG - docs
 
 **PCKG** is a **package manager** designed for **comptercraft: tweaked** <br>
-in order to use pckg as module you will need to require the `main.lua` from pckg ( most of time it will be located in `apps/pckg/main.lua` )
+In order to use pckg as module you will need to require the `main.lua` from pckg
+( most of time it will be located in `apps/pckg/main.lua` )
 
-## the main uses of **pckg** are:
+## The main uses of **pckg** are:
 1. Managine software / libraries with ease.
 2. Install and publish software across internet
 
@@ -11,12 +12,14 @@ in order to use pckg as module you will need to require the `main.lua` from pckg
 
 ## List of docs:
 
-- [ publishing ](publishing.md)
-- [ HOW IT WORKS ](HOWITWORKS.md)
+- [ publishing ](publishing.md) - learn how to publish packages
+- [ HOW IT WORKS ](HOWITWORKS.md) - learn how pckg works
 <!-- - [ HOW IT WORKS ](main.md)
 - [ HOW IT WORKS ](main.md) -->
 
 <br>
+
+## Codebase docs:
 
 - [main.lua ( pckg ) ](main.md)
 - [pckg_info_parser.lua ( pckg_info_parser ) ](pckg_info_parser.md)
@@ -27,3 +30,7 @@ in order to use pckg as module you will need to require the `main.lua` from pckg
 
 > [!TIP]
 > if you're intrested in learning how pckg works under the hood, check [HOWITWORKS.md](HOWITWORKS.md)
+
+> [!NOTE]
+> Fun fact: pckg was originaly designed as package for my operating system called **Cardboard OS**
+> I might return to that project soon ;)

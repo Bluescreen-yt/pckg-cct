@@ -59,3 +59,6 @@ PCKG's DISCOVERY SYSTEM IS STILL WORK IN PROGRESS
 ```
 
 and that's all you need about publishing package!
+
+> [!NOTE]
+> Fun fact:

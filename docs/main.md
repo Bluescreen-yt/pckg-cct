@@ -67,3 +67,7 @@
 
 > [!IMPORTANT]
 > pckg._write_files is helper function. shouldn't be called outside pckg
+
+
+> [!NOTE]
+> Fun fact: pckg was rewriten like 4 times already.
