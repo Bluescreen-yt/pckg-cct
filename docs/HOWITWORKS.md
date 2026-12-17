@@ -14,6 +14,7 @@
 2. then checks if there was any errors while downloading
 3. after that pckg writes downloaded files into respective paths using the `_write_files()` function
 4. pckg registers newly installed package
+5. applies new aliases from package
 
 
 
@@ -22,6 +23,13 @@
 1. First pckg gets installed package pckg file from registry
 2. for each file mentioned in it that had preserve key set to false will try to delete it
 3. unregister package from registry
+4. clears aliases from package
 
+
+
+
+
+
+<!-- 
 > [!CAUTION]
-> **THIS FUNCTION IS NOT FULLY IMPLEMENTED YET**
+> **THIS FUNCTION IS NOT FULLY IMPLEMENTED YET** -->
