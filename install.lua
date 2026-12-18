@@ -5,8 +5,8 @@ local Branch = "error_handling"
 
 local files = {}
 
-for _, file in ipairs( -- download modules and main.lua
-            {
+
+local files_names = {
                 "main",
                 "const",
                 "config",
@@ -15,7 +15,11 @@ for _, file in ipairs( -- download modules and main.lua
                 -- "run", not needed
                 "tools",
                 "utils",
-            }) do
+            }
+
+local idx = 0
+for _, file in ipairs(files_names) do -- download modules and main.lua
+    idx=idx+1
     
     local file_url = "https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/"..Branch.."/src/"..file..".lua"
     print("requesting file: "..file.." from: "..file_url)
@@ -35,18 +39,33 @@ for _, file in ipairs( -- download modules and main.lua
     local loaded = load(content, file, "t", globals)()
     print("returned table? "..tostring(type(loaded)=="table"))
     files[file] = loaded
-    print("saved to: files."..file)
+
+    -- progressbar
+    local cur_x, cur_y = term.getCursorPos()
+    local width, height = term.getSize()
+    term.setCursorPos(0, height)
+    local precentage = idx/#files_names
+    local fill = math.floor((width-2)*precentage)
+    local empty = (width-2)-fill
+    term.write("["..string.rep("#", fill)..string.rep(" ", empty).."]")
+    term.setCursorPos(cur_x, cur_y)
 end
 
-files.utils.config = files.config
+-- clear progressbar
+local cur_x, cur_y = term.getCursorPos()
+local width, height = term.getSize()
+term.setCursorPos(0, height)
+term.write(string.rep(" ", width))
+term.setCursorPos(cur_x, cur_y)
+
 for name, code in pairs(files) do -- inject modules into main
     if not (name == "main") then
         files["main"][name] = code
     end
 end
 
-
 local pckg = files["main"]
-
+pckg.modules_self_inject()
+pckg.check_modules()
 
 pckg.install_from_pckg_url("https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/"..Branch.."/pckg.pckg")
