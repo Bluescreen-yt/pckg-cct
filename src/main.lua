@@ -2,11 +2,12 @@ local pckg = {} --- pckg
 
 -- info about pckg
 pckg.version = "1.0.0" --- pckg version
+pckg.modules = ({"config", "utils", "const", "pckg_info_parser", "registry"})
 
 function pckg.require_modules(base_path)
     base_path = base_path or "/app/pckg"
     
-    for _, file in ipairs({"config", "utils", "const", "pckg_info_parser", "registry"}) do
+    for _, file in ipairs(pckg.modules) do
         if pckg.utils then pckg.utils.print_verbal("requiring module: "..file) end -- print verbal if pckg.utils
         local succes, result = pcall(require, base_path.."/"..file)
 
@@ -14,7 +15,7 @@ function pckg.require_modules(base_path)
             pckg[file] = result
 
 
-            pckg.utils.config = pckg.config -- add config to utils
+            if file=="utils" and pckg.config then pckg.utils.config = pckg.config end -- add config to utils
 
 
             if pckg.utils then pckg.utils.print_success("success") end -- print success if pckg.utils
@@ -22,8 +23,22 @@ function pckg.require_modules(base_path)
             if pckg.utils then pckg.utils.print_error("FAILED! "..tostring(result)) end -- print error if pckg.utils
         end
     end
+
+    pckg.modules_self_inject()
     
     if pckg.utils then pckg.utils.print_success("done!") end
+end
+
+function pckg.modules_self_inject()
+    for _, file in ipairs(pckg.modules) do
+        for _, injection in ipairs(pckg.modules) do
+            if not injection==file then
+                pckg[file][injection] = pckg[injection] -- injects every module into another module. ( not sure how to explain that)
+            end
+        end
+    end
+
+
 end
 
 

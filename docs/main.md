@@ -6,6 +6,12 @@
 
 
 
+## pckg.modules_self_inject()
+- injects every module to each other
+
+
+
+
 ### pckg.apply_aliases_from_pckg(package)
 - **package**: package file parsed using parser.parse_pckg
 - for each file with alias name will assign alias using shell.setAlias()
