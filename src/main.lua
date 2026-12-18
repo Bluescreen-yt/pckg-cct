@@ -3,31 +3,46 @@ local pckg = {} --- pckg
 -- info about pckg
 pckg.version = "1.0.0" --- pckg version
 pckg.modules = ({"config", "utils", "const", "pckg_info_parser", "registry"})
+pckg.modules_loaded = false
+
+
 
 function pckg.require_modules(base_path)
     base_path = base_path or "/app/pckg"
     
     for _, file in ipairs(pckg.modules) do
         if pckg.utils then pckg.utils.print_verbal("requiring module: "..file) end -- print verbal if pckg.utils
-        local succes, result = pcall(require, base_path.."/"..file)
 
-        if succes then
-            pckg[file] = result
+        if fs.exists(base_path.."/"..file..".lua") then -- check if module exists
+            local succes, result = pcall(require, base_path.."/"..file)
+
+            if succes then
+                pckg[file] = result
 
 
-            if file=="utils" and pckg.config then pckg.utils.config = pckg.config end -- add config to utils
+                if file=="utils" and pckg.config then pckg.utils.config = pckg.config end -- add config to utils
 
 
-            if pckg.utils then pckg.utils.print_success("success") end -- print success if pckg.utils
+                if pckg.utils then pckg.utils.print_success("success") end -- print success if pckg.utils
+            else
+                if pckg.utils then pckg.utils.print_error_code(pckg.const.error_codes.module_contains_errors) end -- print error if pckg.utils
+                return nil, "module contains errors"
+            end
         else
-            if pckg.utils then pckg.utils.print_error("FAILED! "..tostring(result)) end -- print error if pckg.utils
+            if pckg.utils then pckg.utils.print_error_code(pckg.const.error_codes.module_not_found) else print("ERROR: MODULE NOT FOUND ".. file) end
+            return nil, "module not found"
         end
     end
 
     pckg.modules_self_inject()
+    pckg.check_modules()
     
     if pckg.utils then pckg.utils.print_success("done!") end
+    return true
 end
+
+
+
 
 function pckg.modules_self_inject()
     for _, file in ipairs(pckg.modules) do
@@ -37,13 +52,46 @@ function pckg.modules_self_inject()
             end
         end
     end
-
-
 end
+
+
+
+
+function pckg.check_modules()
+    pckg.modules_loaded = false
+    
+    pckg.utils.print_verbal("checking modules... ")
+    for _, file in ipairs(pckg.modules) do
+        pckg.utils.print_verbal("checking module: "..file)
+        if pckg[file] then
+            pckg.utils.print_success("found! "..file)
+        else
+            pckg.utils.print_error(file.." was not found.")
+            return false, file
+        end
+    end
+
+    pckg.modules_loaded = true
+    return true
+end
+
+
+
+function pckg._pre_func_module_check(msg)
+    msg = msg or pckg.const.error_codes.missing_modules -- if no msg specified, default to missing_modules
+    if not pckg.modules_loaded then -- check if all module loaded
+        pckg.utils.print_error_code(msg) -- print error code
+        return false
+    end
+    return true
+end
+
 
 
 --- applied aliases from pckg file
 function pckg.apply_aliases_from_pckg(package)
+    if not pckg._pre_func_module_check() then return end
+
     pckg.utils.print_verbal("applying aliases")
     for alias, file in pairs(package["aliases"] or {}) do
         pckg.utils.print_verbal("applying alias: "..alias.." for file: "..file)
@@ -54,6 +102,8 @@ end
 
 --- removes aliases from pckg file
 function pckg.remove_aliases_from_pckg(package)
+    if not pckg._pre_func_module_check() then return end
+
     pckg.utils.print_verbal("removing aliases")
     for alias, file in pairs(package["aliases"] or {}) do
         pckg.utils.print_verbal("removing alias: "..alias.." for file: "..file)
@@ -66,6 +116,8 @@ end
 --- download files
 --- @param files table
 function pckg._download_files(files, wait_between_files, retries, wait_between_tries)
+    if not pckg._pre_func_module_check() then return end
+
     retries = retries or 3
     wait_between_tries = wait_between_tries or 5
     wait_between_files = wait_between_files or 0
@@ -135,6 +187,7 @@ end
 --- writes files
 --- @param files table
 function pckg._write_files(files)
+    if not pckg._pre_func_module_check() then return end
 
     pckg.utils.print_verbal("writing files...")
     for path, content in pairs(files) do
@@ -150,6 +203,8 @@ end
 --- install package from pckg.json
 --- @param package table
 function pckg.install_from_pckg(package, apply_alias, wait_between_files, retries, wait_between_tries)
+    if not pckg._pre_func_module_check() then return end
+
     local files, err = pckg._download_files(package.files, wait_between_files, retries, wait_between_tries) -- download files
     if not (type(apply_alias)=="boolean") then
         apply_alias = true
@@ -185,6 +240,8 @@ end
 --- install package from pckg.json
 --- @param url string
 function pckg.install_from_pckg_url(url, apply_alias, wait_between_files, retries, wait_between_tries) -- might later change arguments into named ones using table or something so it looks somewhat readable
+    if not pckg._pre_func_module_check() then return end
+
     local pckg_request = http.get(url) -- try making http request
 
     if not pckg_request then -- if failed
@@ -215,6 +272,8 @@ end
 
 --- removes package
 function pckg.remove_from_pckg_id(package_id, remove_aliases)
+    if not pckg._pre_func_module_check() then return end
+
     if not (type(remove_aliases)=="boolean") then
         remove_aliases = true
     end
