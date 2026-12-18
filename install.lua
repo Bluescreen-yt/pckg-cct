@@ -43,7 +43,7 @@ for _, file in ipairs(files_names) do -- download modules and main.lua
     -- progressbar
     local cur_x, cur_y = term.getCursorPos()
     local width, height = term.getSize()
-    term.setCursorPos(0, height)
+    term.setCursorPos(1, height)
     local precentage = idx/#files_names
     local fill = math.floor((width-2)*precentage)
     local empty = (width-2)-fill
@@ -54,7 +54,7 @@ end
 -- clear progressbar
 local cur_x, cur_y = term.getCursorPos()
 local width, height = term.getSize()
-term.setCursorPos(0, height)
+term.setCursorPos(1, height)
 term.write(string.rep(" ", width))
 term.setCursorPos(cur_x, cur_y)
 
