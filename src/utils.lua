@@ -20,6 +20,31 @@ function utils.print_verbal(...)
     utils.pretty_print(utils.pp_levels.verbal, ...)
 end
 
+-- print on verbal level
+function utils.print_normal(...)
+    utils.pretty_print(utils.pp_levels.print, ...)
+end
+
+-- print on verbal level
+function utils.print_error(...)
+    utils.pretty_print(utils.pp_levels.error, ...)
+end
+
+-- print on verbal level
+function utils.print_success(...)
+    utils.pretty_print(utils.pp_levels.success, ...)
+end
+
+-- print on verbal level
+function utils.print_warning(...)
+    utils.pretty_print(utils.pp_levels.warning, ...)
+end
+
+-- print on verbal level
+function utils.print_error_code(...)
+    utils.pretty_print(utils.pp_levels.error_code, ...)
+end
+
 
 -- data for pretty print
 utils.pp = {

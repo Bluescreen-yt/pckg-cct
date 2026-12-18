@@ -5,17 +5,25 @@ pckg.version = "1.0.0" --- pckg version
 
 function pckg.require_modules(base_path)
     base_path = base_path or "/app/pckg"
-
-    -- modules
-    pckg.utils = require(base_path.."/utils") --- utils module
-    pckg.const = require(base_path.."/const") --- const module
-    pckg.pckg_info_parser = require(base_path.."/pckg_info_parser") --- pckg_info_parser module
-    pckg.registry = require(base_path.."/registry") --- registry module
-    pckg.config = require(base_path.."/config") --- config module
     
-    pckg.utils.config = pckg.config -- add config to utils
+    for _, file in ipairs({"config", "utils", "const", "pckg_info_parser", "registry"}) do
+        if pckg.utils then pckg.utils.print_verbal("requiring module: "..file) end -- print verbal if pckg.utils
+        local succes, result = pcall(require, base_path.."/"..file)
 
-    -- to do: replace this with for loop -bluescreen
+        if succes then
+            pckg[file] = result
+
+
+            pckg.utils.config = pckg.config -- add config to utils
+
+
+            if pckg.utils then pckg.utils.print_success("success") end -- print success if pckg.utils
+        else
+            if pckg.utils then pckg.utils.print_error("FAILED! "..tostring(result)) end -- print error if pckg.utils
+        end
+    end
+    
+    if pckg.utils then pckg.utils.print_success("done!") end
 end
 
 
@@ -67,7 +75,7 @@ function pckg._download_files(files, wait_between_files, retries, wait_between_t
 
             if not http_request then
                 failed = true
-                pckg.utils.print_verbal(">  FAILED HTTP REQUEST")
+                pckg.utils.print_error(">  FAILED HTTP REQUEST")
                 goto file_download_failed
             end -- if request is empty, skip
 
@@ -76,11 +84,11 @@ function pckg._download_files(files, wait_between_files, retries, wait_between_t
 
             if not http_content then 
                 failed = true
-                pckg.utils.print_verbal(">  EMPTY RESULT")
+                pckg.utils.print_warning(">  EMPTY RESULT")
                 goto file_download_failed
             end -- if http_content is empty, skip
 
-            pckg.utils.print_verbal(">  file downloaded succesfuly")
+            pckg.utils.print_success(">  file downloaded succesfuly")
             downloaded_files[path] = http_content -- save the file in table
             try_again = 0
             
@@ -88,13 +96,14 @@ function pckg._download_files(files, wait_between_files, retries, wait_between_t
 
             if try_again>0 then
                 if wait_between_tries>0 then
+                    pckg.utils.print_warning(">  Failed. retrying")
                     pckg.utils.print_verbal(">  WAITING: "..wait_between_tries.." SECONDS")
                     sleep(wait_between_tries)
                 end
                 pckg.utils.print_verbal(">  RETRYING...")
             else
                 if failed then
-                    pckg.utils.print_verbal(">  FAILED! OUT OF ATTEMPTS")
+                    pckg.utils.print_error(">  FAILED! OUT OF ATTEMPTS")
                     table.insert(errors, file)
                 end
                 if wait_between_files>0 then
@@ -118,7 +127,7 @@ function pckg._write_files(files)
         local file = fs.open(path, "w")
         file.write(content)
         file.close()
-        pckg.utils.print_verbal(">  file writen succesfuly")
+        pckg.utils.print_success(">  file writen succesfuly")
     end
 end
 
@@ -132,12 +141,11 @@ function pckg.install_from_pckg(package, apply_alias, wait_between_files, retrie
     end
 
     if #err>0 then -- check for errors
-        if pckg.config.print_level<0 then -- error msg
-            print("There was error downloading files, aborting.") -- no need for utils.print_verbal cuz we alreay checked for print level
-            print("Failed to download:")
-            for _, file in ipairs(err) do
-                print('> '..file["path"]..' from url: '..file["url"])
-            end
+        
+        pckg.utils.print_error("There was error downloading files, aborting.") -- no need for utils.print_verbal cuz we alreay checked for print level
+        pckg.utils.print_error("Failed to download:")
+        for _, file in ipairs(err) do
+            pckg.utils.print_error('> '..file["path"]..' from url: '..file["url"])
         end
 
         return false, err -- return errors
@@ -147,7 +155,7 @@ function pckg.install_from_pckg(package, apply_alias, wait_between_files, retrie
     pckg.registry.register_installed(package) -- register package
 
     if package["reboot_reqired"] then
-        pckg.utils.print_verbal("reboot is required!")
+        pckg.utils.print_warning("reboot is required!")
     end
 
 
@@ -213,7 +221,7 @@ function pckg.remove_from_pckg_id(package_id, remove_aliases)
     
 
     if package["reboot_reqired"] then
-        pckg.utils.print_verbal("reboot is required!")
+        pckg.utils.print_warning("reboot is required!")
     end
 
     if remove_aliases then
