@@ -6,6 +6,18 @@
 
 
 
+## pckg.modules_self_inject()
+- injects every module to each other
+
+
+
+
+## pckg.check_modules()
+- checks if all modules are present in pckg result will be returned and saved to pckg.modules_loaded
+
+
+
+
 ### pckg.apply_aliases_from_pckg(package)
 - **package**: package file parsed using parser.parse_pckg
 - for each file with alias name will assign alias using shell.setAlias()
@@ -67,6 +79,16 @@
 
 > [!IMPORTANT]
 > pckg._write_files is helper function. shouldn't be called outside pckg
+
+
+
+
+## pckg._pre_func_module_check(msg)
+- **msg**: message to print ( defaults to error code 102 )
+- checks if all modules are present
+
+> [!IMPORTANT]
+> pckg._pre_func_module_check is helper function. shouldn't be called outside pckg
 
 
 > [!NOTE]
