@@ -2,7 +2,7 @@ local config = {}
 -- PLACEHOLDER.. to do: add actual logic -bluescreen
 
 
-config.print_level = 4
+config.print_level = 3
 
 
 

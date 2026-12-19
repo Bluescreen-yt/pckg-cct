@@ -59,7 +59,7 @@ utils.pp = {
 
 
 function utils.pretty_print(level, ...)
-    if (utils.config.print_level or -1)<level then
+    if (utils.config.print_level or -1)<=level then
         local original_bg = term.getBackgroundColor()
         local original_fg = term.getTextColor()
 
