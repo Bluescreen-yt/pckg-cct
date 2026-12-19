@@ -5,4 +5,4 @@
 - **pckg**: table ( unserialized json of pckg.json file )
 
 > [!NOTE]
-> Fun fact:
+> Fun fact: 

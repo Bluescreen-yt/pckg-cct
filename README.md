@@ -14,7 +14,7 @@
 
 ## !!! THIS PROJECT IS EARLY IN DEVELOPMENT !!!
 check [CONTRIBUTING.md](CONTRIBUTING.md) if you're intrested in helping out
-
+and [docs](docs/index.md) if you're intrested in learning about pckg
 ---
 <br><br>
 

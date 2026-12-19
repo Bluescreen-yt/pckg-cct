@@ -78,9 +78,15 @@ end
 
 
 function pckg._pre_func_module_check(msg)
-    msg = msg or pckg.const.error_codes.missing_modules -- if no msg specified, default to missing_modules
+    if not msg then
+        if pckg.const then
+            msg = pckg.const.error_codes.missing_modules
+        else
+            msg = "PCKG CONST MODULE MISSING"
+        end
+    end
     if not pckg.modules_loaded then -- check if all module loaded
-        pckg.utils.print_error_code(msg) -- print error code
+        if pckg.utils then pckg.utils.print_error_code(msg) else print("ERROR CODE!!! - "..msg) end -- print error code
         return false
     end
     return true
@@ -91,6 +97,7 @@ end
 --- applied aliases from pckg file
 function pckg.apply_aliases_from_pckg(package)
     if not pckg._pre_func_module_check() then return end
+    if not (package and type(package)=="table") then pckg.utils.print_error("package is missing") end -- check if package is valid
 
     pckg.utils.print_verbal("applying aliases")
     for alias, file in pairs(package["aliases"] or {}) do
@@ -103,6 +110,7 @@ end
 --- removes aliases from pckg file
 function pckg.remove_aliases_from_pckg(package)
     if not pckg._pre_func_module_check() then return end
+    if not (package and type(package)=="table") then pckg.utils.print_error("package is missing") end -- check if package is valid
 
     pckg.utils.print_verbal("removing aliases")
     for alias, file in pairs(package["aliases"] or {}) do
@@ -224,7 +232,7 @@ function pckg.install_from_pckg(package, apply_alias, wait_between_files, retrie
     pckg._write_files(files) -- install downloaded files
     pckg.registry.register_installed(package) -- register package
 
-    if package["reboot_reqired"] then
+    if package["reboot_required"] then
         pckg.utils.print_warning("reboot is required!")
     end
 
@@ -294,7 +302,7 @@ function pckg.remove_from_pckg_id(package_id, remove_aliases)
     pckg.registry.remove_installed(package_id)
     
 
-    if package["reboot_reqired"] then
+    if package["reboot_required"] then
         pckg.utils.print_warning("reboot is required!")
     end
 

@@ -3,7 +3,7 @@
     "id":"pckg",
     "version":"1.0.0",
     "type":"app",
-    "license":"MIT license",
+    "license":"MIT",
     "author":"Bluescreen-dev",
     "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/src/",
     "files":[
@@ -16,6 +16,6 @@
         { "path":"tools.lua", "url":"tools.lua", "destination":"package_root"},
         { "path":"registry.lua", "url":"registry.lua", "destination":"package_root"}
     ],
-    "reboot_reqired":false,
+    "reboot_required":false,
     "note":"PCKG was installed succesfuly :p, run pckg help for more info"
 }

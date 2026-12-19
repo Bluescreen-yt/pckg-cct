@@ -66,6 +66,10 @@ end
 
 
 local function parse_command()
+    if not pckg.modules_loaded then
+        print("ERROR LOADING MODULES")
+        return nil, "failed to load modules"
+    end
     -- PLACEHOLDER ( FOR TESTS )
     local commands = {
         manual=function(...) manual() end,
