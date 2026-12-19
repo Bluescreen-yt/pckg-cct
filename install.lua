@@ -12,6 +12,7 @@ local files_names = {
                 -- "run", not needed
                 "tools",
                 "utils",
+                "semver",
             }
 
 local idx = 0

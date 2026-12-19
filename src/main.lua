@@ -2,7 +2,7 @@ local pckg = {} --- pckg
 
 -- info about pckg
 pckg.version = "0.0.1" --- pckg version
-pckg.modules = ({"config", "utils", "const", "pckg_info_parser", "registry"})
+pckg.modules = ({"config", "utils", "const", "pckg_info_parser", "registry", "semver"})
 pckg.modules_loaded = false
 
 

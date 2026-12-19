@@ -14,6 +14,7 @@
         { "path":"const.lua", "url":"const.lua", "destination":"package_root"},
         { "path":"utils.lua", "url":"utils.lua", "destination":"package_root"},
         { "path":"tools.lua", "url":"tools.lua", "destination":"package_root"},
+        { "path":"semver.lua", "url":"semver.lua", "destination":"package_root"},
         { "path":"registry.lua", "url":"registry.lua", "destination":"package_root"},
         { "path":"02_load_aliases_pckg.lua", "url":"02_load_aliases_pckg.lua", "destination":"startup"}
     ],
