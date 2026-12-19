@@ -11,8 +11,8 @@ parser.pckg = { -- parsers for packages
         result.note = pckg["note"] or ""
         result.version = pckg["version"] or "0.0.0-UNSPECIFIED"
 
-        result.author = pckg["author"] or "UNKOWN"
-        result.license = pckg["license"] or "UNKOWN"
+        result.author = pckg["author"] or "UNKNOWN"
+        result.license = pckg["license"] or "UNKNOWN"
 
         result.id = pckg["id"]
         if not result.id then
@@ -40,18 +40,20 @@ parser.pckg = { -- parsers for packages
 
         result.aliases = {}
 
+        local base_url = (pckg["base-url"] or "" )
+
         result.files = {}
         for _, file in ipairs(pckg["files"] or {}) do
             local preserve = (file["preserve"] or false)
             local path = fs.combine(destinations[file["destination"] or "package_root" ], file["path"])
-            local url = (pckg["base-url"] or "" )..file["url"]
+            local url = base_url..file["url"]
             local alias =  file["alias"] or false
             local checksum =  file["checksum"] or false
             if alias then
                 result.aliases[alias] = path
             end
             
-            if file["destinations"]=="startup" or file[destinations]=="root" then
+            if file["destination"]=="startup" or file[destinations]=="root" then
                 preserve = false -- overide for startup and root, to-do: add this as setting in config
             end
 

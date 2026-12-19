@@ -32,5 +32,4 @@ In order to use pckg as module you will need to require the `main.lua` from pckg
 > if you're intrested in learning how pckg works under the hood, check [HOWITWORKS.md](HOWITWORKS.md)
 
 > [!NOTE]
-> Fun fact: pckg was originaly designed as package for my operating system called **Cardboard OS**
-> I might return to that project soon ;)
+> Fun fact: pckg was originaly designed as package for operating system called **Cardboard OS** (canceled)

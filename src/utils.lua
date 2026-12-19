@@ -113,7 +113,9 @@ function utils.checksum_from_string(args) -- args: named arguments
         utils.print_verbal("step. current checksum: "..checksum.." char code: "..character_number.." current prime number: "..prime_numbers[prime_index])
     end
 
-    checksum = checksum*(  10^(#tostring(checksun_limit)-#tostring(checksum))  )
+    if ensure_fixed_character_number then
+        checksum = checksum*(  10^(#tostring(checksun_limit)-#tostring(checksum))  )
+    end
 
     utils.print_success("checksum: "..checksum)
     

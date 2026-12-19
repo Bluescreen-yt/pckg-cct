@@ -232,7 +232,7 @@ function pckg.install_from_pckg(package, apply_alias, wait_between_files, retrie
     pckg._write_files(files) -- install downloaded files
     pckg.registry.register_installed(package) -- register package
 
-    if package["reboot_reqired"] then
+    if package["reboot_required"] then
         pckg.utils.print_warning("reboot is required!")
     end
 
@@ -302,7 +302,7 @@ function pckg.remove_from_pckg_id(package_id, remove_aliases)
     pckg.registry.remove_installed(package_id)
     
 
-    if package["reboot_reqired"] then
+    if package["reboot_required"] then
         pckg.utils.print_warning("reboot is required!")
     end
 
