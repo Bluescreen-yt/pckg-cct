@@ -14,7 +14,8 @@
         { "path":"const.lua", "url":"const.lua", "destination":"package_root"},
         { "path":"utils.lua", "url":"utils.lua", "destination":"package_root"},
         { "path":"tools.lua", "url":"tools.lua", "destination":"package_root"},
-        { "path":"registry.lua", "url":"registry.lua", "destination":"package_root"}
+        { "path":"registry.lua", "url":"registry.lua", "destination":"package_root"},
+        { "path":"02_load_aliases_pckg.lua", "url":"02_load_aliases_pckg.lua", "destination":"startup"}
     ],
     "reboot_required":false,
     "note":"PCKG was installed succesfuly :p, run pckg help for more info"
