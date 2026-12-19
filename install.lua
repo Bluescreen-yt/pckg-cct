@@ -1,4 +1,4 @@
--- wget run https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/install.lua
+-- wget run https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/tags/v0.0.1/install.lua
 
 local pckgCode
 local Branch = "main"
@@ -21,7 +21,7 @@ local idx = 0
 for _, file in ipairs(files_names) do -- download modules and main.lua
     idx=idx+1
     
-    local file_url = "https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/"..Branch.."/src/"..file..".lua"
+    local file_url = "https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/tags/v0.0.1/src/"..file..".lua"
     print("requesting file: "..file.." from: "..file_url)
     local http_req = http.get(file_url)
 

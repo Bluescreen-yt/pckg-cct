@@ -5,7 +5,7 @@
     "type":"app",
     "license":"MIT",
     "author":"Bluescreen-dev",
-    "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/src/",
+    "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/tags/v0.0.1/src/",
     "files":[
         { "path":"main.lua", "url":"main.lua", "destination":"package_root"},
         { "path":"run.lua", "url":"run.lua", "destination":"package_root", "alias":"pckg"},
