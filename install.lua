@@ -1,8 +1,5 @@
 -- wget run https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/tags/v0.0.1/install.lua
 
-local pckgCode
-local Branch = "main"
-
 local files = {}
 
 
@@ -68,4 +65,4 @@ local pckg = files["main"]
 pckg.modules_self_inject()
 pckg.check_modules()
 
-pckg.install_from_pckg_url("https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/"..Branch.."/pckg.pckg")
+pckg.install_from_pckg_url("https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/tags/v0.0.1/pckg.pckg")

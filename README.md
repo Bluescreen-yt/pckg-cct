@@ -20,7 +20,7 @@ and [docs](docs/index.md) if you're intrested in learning about pckg
 
 # Installation
 Using [pinestore](https://pinestore.cc/projects/288/pckg): 
-
+( pckg v0.0.1 )
 ```
 wget run https://pinestore.cc/d/288
 ```
@@ -28,9 +28,9 @@ wget run https://pinestore.cc/d/288
 <br><br>
 
 Using github: 
-
+( pckg v0.0.1 )
 ```
-wget run https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/install.lua
+wget run https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/tags/v0.0.1/install.lua
 ```
 <img src="docs_assets/pckg_self_install_url.gif">
 
