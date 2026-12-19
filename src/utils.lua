@@ -83,5 +83,47 @@ function utils.pretty_print(level, ...)
 end
 
 
+function utils.checksum_from_string(args) -- args: named arguments
+    utils.print_verbal("calculating checksum..")
+    local content = args.content
+    local prime_numbers = args.prime_numbers or {389,191,227,1019,197,73,1153,2,151,101} -- prime numbers
+    local prime_index = args.prime_index or 1 -- starting index
+    local strating_checksum = args.strating_checksum or 15359 -- starting checksum value
+    local checksun_limit = args.checksun_limit or 99999999 -- starting checksum value
+    local return_as_hex = true -- return value as hex
+    local ensure_fixed_character_number = true -- return value has same count of characters as checksum_limit
+    
+    prime_index = ( (prime_index-1) % #prime_numbers ) + 1 -- make prime_index valid
+
+    if not content then utils.print_error("content is missing") return nil, "No content specified" end -- check if content is specified
+
+    local checksum = strating_checksum
+    for character in string.gmatch(content, ".") do -- for every character
+        local character_number = string.byte(character) + prime_numbers[prime_index] -- get char code
+        checksum = (checksum*prime_numbers[prime_index])%checksun_limit
+
+        prime_index = ( (prime_index) % #prime_numbers ) + 1 -- make prime_index valid + add 1
+
+        checksum = checksum + character_number*prime_numbers[prime_index]
+
+        prime_index = ( (prime_index) % #prime_numbers ) + 1 -- make prime_index valid + add 1
+
+        checksum = checksum%checksun_limit
+
+        utils.print_verbal("step. current checksum: "..checksum.." char code: "..character_number.." current prime number: "..prime_numbers[prime_index])
+    end
+
+    checksum = checksum*(  10^(#tostring(checksun_limit)-#tostring(checksum))  )
+
+    utils.print_success("checksum: "..checksum)
+    
+    if return_as_hex then
+        local hex = string.format("%x", checksum)
+        utils.print_success("as hex: "..hex)
+        return hex
+    end
+
+    return checksum
+end
 
 return utils

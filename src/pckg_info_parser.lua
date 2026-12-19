@@ -46,6 +46,7 @@ parser.pckg = { -- parsers for packages
             local path = fs.combine(destinations[file["destination"] or "package_root" ], file["path"])
             local url = (pckg["base-url"] or "" )..file["url"]
             local alias =  file["alias"] or false
+            local checksum =  file["checksum"] or false
             if alias then
                 result.aliases[alias] = path
             end
@@ -59,6 +60,7 @@ parser.pckg = { -- parsers for packages
                     {
                         url=url,
                         path=path,
+                        checksum=checksum,
                         preserve=preserve
                     }
             )
