@@ -120,6 +120,7 @@ local function info(...) -- app/pckg/run info tests/example_package.json
         print("version: ", package_pckg.version)
         print("license: ", package_pckg.license)
         print("type: ", package_pckg.type)
+        print("description: ", package_pckg.description)
         -- "aliases: ", table.concat(package_pckg.aliases, ", ") -- might add later
 
         print()

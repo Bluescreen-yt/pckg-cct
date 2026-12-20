@@ -13,6 +13,7 @@ parser.pckg = { -- parsers for packages
 
         result.author = pckg["author"] or "UNKNOWN"
         result.license = pckg["license"] or "UNKNOWN"
+        result.description = pckg["description"] or ""
 
         result.id = pckg["id"]
         if not result.id then

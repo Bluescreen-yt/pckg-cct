@@ -19,5 +19,6 @@
         { "path":"02_load_aliases_pckg.lua", "url":"02_load_aliases_pckg.lua", "destination":"startup"}
     ],
     "reboot_required":false,
-    "note":"PCKG was installed succesfuly :p, run pckg help for more info"
+    "note":"PCKG was installed succesfuly :p, run pckg help for more info",
+    "description":"package manager for computercraft"
 }
