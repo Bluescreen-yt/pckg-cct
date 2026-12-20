@@ -1,9 +1,11 @@
 {
     "format":1,
     "id":"test",
-    "version":"1.0.0",
+    "version":"0.0.1",
     "type":"app",
-    "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/src/",
+    "license":"MIT",
+    "author":"Bluescreen-dev",
+    "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/tags/v0.0.1/src/",
     "files":[
         { "path":"main.lua", "url":"main.lua", "destination":"package_root"},
         { "path":"run.lua", "url":"run.lua", "destination":"package_root", "alias":"pckg"},
@@ -12,7 +14,10 @@
         { "path":"const.lua", "url":"const.lua", "destination":"package_root"},
         { "path":"utils.lua", "url":"utils.lua", "destination":"package_root"},
         { "path":"tools.lua", "url":"tools.lua", "destination":"package_root"},
-        { "path":"registry.lua", "url":"registry.lua", "destination":"package_root"}
+        { "path":"semver.lua", "url":"semver.lua", "destination":"package_root"},
+        { "path":"registry.lua", "url":"registry.lua", "destination":"package_root"},
+        { "path":"02_load_aliases_pckg.lua", "url":"02_load_aliases_pckg.lua", "destination":"startup"}
     ],
+    "reboot_required":false,
     "note":"PCKG was installed succesfuly :p, run pckg help for more info"
 }

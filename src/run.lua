@@ -16,6 +16,20 @@ local function progressbar(percentage, prefix, sufix)
     return prefix..progressbar..sufix
 end
 
+local function parse_string_to_pckg(content)
+    local parsed = textutils.unserialiseJSON(content)
+    if not parsed then
+        print("error parsing json")
+        return
+    end
+    parsed = pckg.pckg_info_parser.parse_pckg(parsed)
+    if not parsed then
+        print("error parsing pckg")
+        return
+    end
+
+    return parsed
+end
 
 
 local function manual()
@@ -29,6 +43,7 @@ local function manual()
     -- print("pckg help - will display all avalible command")
     print("pckg manual - will show this message")
     print("pckg install (package) - will install package")
+    print("pckg info (package) - will show info about package")
     print("pckg remove (package) - will remove package")
     -- print("pckg doctor - will check for any dangerous stuff, like dependcy missmatch, unused packages, etc")
     print("pckg list - will display all installed packages")
@@ -44,6 +59,11 @@ end
 local function remove(...)
     local pckgs = ...
 
+    if #pckgs==0 then
+        print("please enter id / url / file of packages to remove")
+        return nil, "nothing to remove"
+    end
+
     for _, package in ipairs(pckgs) do
         if not pckg.remove_from_pckg_id(package) then
             print("Package: '"..package.."' not found!")
@@ -56,6 +76,54 @@ local function list(...)
     for _, package in ipairs(pckg.registry.list_installed_packages()) do
         local package_data = pckg.registry.get_installed_by_id(package)
         print(package, package_data.version)
+    end
+end
+
+local function info(...) -- app/pckg/run info tests/example_package.json
+    local pckgs = ...
+
+    if #pckgs==0 then
+        print("please enter id / url / file of packages to print info about")
+        return nil, "nothing to do"
+    end
+
+    for _, package in ipairs(pckgs) do
+        local package_pckg
+        
+        if pckg.registry.check_if_installed(package) then
+            package_pckg = pckg.registry.get_installed_by_id()
+        else
+        if fs.exists(package) then
+                local file = fs.open(package, "r")
+                local content = file.readAll()
+                file.close()
+
+                package_pckg = parse_string_to_pckg(content)
+            else
+                local http_request = http.get(package)
+                if not http_request then http_request.close() print("pckg's package discovery design is still worked on.") print("the pckg does NOT support installing by pckg_id yet.") print("please provide pckg file or url link to one.") return end
+                local content = http_request.readAll()
+                http_request.close()
+
+                package_pckg = parse_string_to_pckg(content)
+            end
+
+            if not package_pckg then
+                return
+            end
+        end
+        
+
+        print(
+        " id: ", package_pckg.id, "\n",
+        "author: ", package_pckg.author, "\n",
+        "version: ", package_pckg.version, "\n",
+        "license: ", package_pckg.license, "\n",
+        "type: ", package_pckg.type, "\n"
+        -- "aliases: ", table.concat(package_pckg.aliases, ", "), "\n",
+        )
+
+        print()
     end
 end
 
@@ -96,17 +164,18 @@ local function install(...)
             local file = fs.open(package, "r")
             local content = file.readAll()
             file.close()
-            local parsed = pckg.pckg_info_parser.parse_pckg(textutils.unserialiseJSON(content))
+
+            local parsed = parse_string_to_pckg(content)
             if not parsed then
-                print("error parsing json")
                 return
             end
+
             package_pckg=pckg.install_from_pckg(parsed, args)
         else
             local http_request = http.get(package)
             if not http_request then http_request.close() print("pckg's package discovery design is still worked on.") print("the pckg does NOT support installing by pckg_id yet.") print("please provide pckg file or url link to one.") return end
             http_request.close()
-            
+
             package_pckg=pckg.install_from_pckg_url(package, args)
         end
         if package_pckg then
@@ -142,6 +211,7 @@ local function parse_command()
         manual=function(...) manual() end,
         remove=remove,
         install=install,
+        info=info,
         list=list
     }
     local cmd = commands[args[1]] or function()
