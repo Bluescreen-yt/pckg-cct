@@ -9,6 +9,7 @@ end
 for _, file in ipairs(
         { 
             "main.lua",
+            "semver.lua",
             "config.lua",
             "const.lua",
             "pckg_info_parser.lua",

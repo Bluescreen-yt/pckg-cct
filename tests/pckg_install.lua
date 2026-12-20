@@ -8,8 +8,8 @@ local content = textutils.unserialiseJSON(file.readAll())
 file.close()
 local parsed = pckg.pckg_info_parser.parse_pckg(content)
 pckg.install_from_pckg(parsed)
-if not fs.exists("/etc/pckg/installed/pckg") then
-    error("PCKG DID NOT INSTALL CORRECTLY! /etc/pckg/installed/pckg is missing")
+if not fs.exists("/etc/pckg/installed/test") then
+    error("PCKG DID NOT INSTALL CORRECTLY! /etc/pckg/installed/test is missing")
 end
 
 for _, file in ipairs(
@@ -23,8 +23,8 @@ for _, file in ipairs(
         }) do
 
 
-    if not fs.exists("/app/pckg/"..file) then
-        error("PCKG DID NOT INSTALL CORRECTLY! /etc/pckg/"..file.." is missing")
+    if not fs.exists("/app/test/"..file) then
+        error("PCKG DID NOT INSTALL CORRECTLY! /app/test/"..file.." is missing")
     end
 end
 
