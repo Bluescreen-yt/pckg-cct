@@ -91,7 +91,7 @@ local function info(...) -- app/pckg/run info tests/example_package.json
         local package_pckg
         
         if pckg.registry.check_if_installed(package) then
-            package_pckg = pckg.registry.get_installed_by_id()
+            package_pckg = pckg.registry.get_installed_by_id(package)
         else
         if fs.exists(package) then
                 local file = fs.open(package, "r")
@@ -101,7 +101,7 @@ local function info(...) -- app/pckg/run info tests/example_package.json
                 package_pckg = parse_string_to_pckg(content)
             else
                 local http_request = http.get(package)
-                if not http_request then http_request.close() print("pckg's package discovery design is still worked on.") print("the pckg does NOT support installing by pckg_id yet.") print("please provide pckg file or url link to one.") return end
+                if not http_request then print("pckg's package discovery design is still worked on.") print("the pckg does NOT support installing by pckg_id yet.") print("please provide pckg file or url link to one.") return end
                 local content = http_request.readAll()
                 http_request.close()
 
@@ -114,14 +114,13 @@ local function info(...) -- app/pckg/run info tests/example_package.json
         end
         
 
-        print(
-        " id: ", package_pckg.id, "\n",
-        "author: ", package_pckg.author, "\n",
-        "version: ", package_pckg.version, "\n",
-        "license: ", package_pckg.license, "\n",
-        "type: ", package_pckg.type, "\n"
-        -- "aliases: ", table.concat(package_pckg.aliases, ", "), "\n",
-        )
+        
+        print("id: ", package_pckg.id)
+        print("author: ", package_pckg.author)
+        print("version: ", package_pckg.version)
+        print("license: ", package_pckg.license)
+        print("type: ", package_pckg.type)
+        -- "aliases: ", table.concat(package_pckg.aliases, ", ") -- might add later
 
         print()
     end
@@ -173,7 +172,7 @@ local function install(...)
             package_pckg=pckg.install_from_pckg(parsed, args)
         else
             local http_request = http.get(package)
-            if not http_request then http_request.close() print("pckg's package discovery design is still worked on.") print("the pckg does NOT support installing by pckg_id yet.") print("please provide pckg file or url link to one.") return end
+            if not http_request then print("pckg's package discovery design is still worked on.") print("the pckg does NOT support installing by pckg_id yet.") print("please provide pckg file or url link to one.") return end
             http_request.close()
 
             package_pckg=pckg.install_from_pckg_url(package, args)
