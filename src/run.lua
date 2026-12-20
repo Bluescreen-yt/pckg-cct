@@ -2,6 +2,22 @@ local pckg = require("main")
 pckg.require_modules()
 local args = { ... }
 
+local function progressbar(percentage, prefix, sufix)
+    sufix = sufix or ""
+    prefix = prefix or ""
+
+    local term_width, _ = term.getSize()
+
+    term_width = term_width-#sufix-#prefix-2
+    local filled = string.rep("#", math.floor(term_width*percentage))
+    local empty = string.rep(" ", term_width-#filled)
+    local progressbar = "["..filled..empty.."]"
+
+    return prefix..progressbar..sufix
+end
+
+
+
 local function manual()
     print("================================")
     print()
@@ -46,18 +62,69 @@ end
 
 local function install(...)
     local pckgs = ...
+    local args = {}
+    local total_files = 0
 
+    if #pckgs==0 then
+        print("please enter id / url / file of packages to install")
+        return nil, "nothing to install"
+    end
+
+    function args._on_file_finished(current, total) --app/pckg/run install tests/example_package.json
+    
+        local sufix = " "..current.." / "..total.." "
+        local prefix = " Downloading... "
+        local percentage = current/total
+        total_files = total
+
+        print(progressbar(percentage, prefix, sufix))
+    end
+
+    function args._on_file_written(idx)
+    
+        local sufix = " "..idx.." / "..total_files.." "
+        local prefix = " Installing... "
+        local percentage = idx/total_files
+
+        print(progressbar(percentage, prefix, sufix))
+    end
+
+    local reboot_required = false
     for _, package in ipairs(pckgs) do
+        local package_pckg
         if fs.exists(package) then
             local file = fs.open(package, "r")
             local content = file.readAll()
             file.close()
             local parsed = pckg.pckg_info_parser.parse_pckg(textutils.unserialiseJSON(content))
-            pckg.install_from_pckg(parsed)
+            if not parsed then
+                print("error parsing json")
+                return
+            end
+            package_pckg=pckg.install_from_pckg(parsed, args)
         else
             local http_request = http.get(package)
-            if not http_request then print("pckg's package discovery design is still worked on.") print("the pckg does NOT support installing by pckg_id yet.") print("please provide pckg file or url link to one.") return end
-            pckg.install_from_pckg_url(package)
+            if not http_request then http_request.close() print("pckg's package discovery design is still worked on.") print("the pckg does NOT support installing by pckg_id yet.") print("please provide pckg file or url link to one.") return end
+            http_request.close()
+            
+            package_pckg=pckg.install_from_pckg_url(package, args)
+        end
+        if package_pckg then
+            if package_pckg.note then
+                print()
+                print(package_pckg.note)
+            end
+            reboot_required = reboot_required or package_pckg.reboot_required or false
+        end
+    end
+
+    if reboot_required then
+        print("Reboot is highly recomended. reboot now?")
+        local answer = read()
+        answer = string.lower(answer)
+        if answer=="yes" or answer=="y" then
+            print("rebooting..")
+            os.reboot()
         end
     end
 end
@@ -77,7 +144,13 @@ local function parse_command()
         install=install,
         list=list
     }
-    local cmd = commands[args[1]] or commands["manual"]
+    local cmd = commands[args[1]] or function()
+        if args[1] then
+            print("command '"..args[1].."' not found. please run pckg help for list of commands")
+            return
+        end
+        commands.manual()
+    end
     local cmd_args = {table.unpack(args, 2, #args)}
 
     cmd(cmd_args)

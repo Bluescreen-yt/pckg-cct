@@ -1,6 +1,6 @@
 {
     "format":1,
-    "id":"pckg",
+    "id":"test",
     "version":"1.0.0",
     "type":"app",
     "base-url":"https://raw.githubusercontent.com/Bluescreen-yt/pckg-cct/refs/heads/main/src/",

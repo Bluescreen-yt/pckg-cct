@@ -77,7 +77,9 @@ function utils.pretty_print(level, ...)
         -- print(full)
 
         term.blit(full, fg, bg) print() -- write in color + add new line
-            
+        if level==utils.pp_levels.error_code then
+            print("PLEASE REPORT THIS ERR CODE TO GITHUB ISSUES ON PCKG-CCT")
+        end
         
     end
 end
