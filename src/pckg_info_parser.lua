@@ -74,12 +74,42 @@ parser.pckg = { -- parsers for packages
     end
 }
 
+parser.repo = { -- parsers for packages
+    [1]=function (repo) -- format 1
+        local result = {}
+
+        result.format = result.format
+        result.id = result.id or ""
+        result.base_url = result["base-url"] or ""
+        
+        local packages = {}
+        for package_name, versions_url do
+            -- MAKE REQUEST TO VERSIONS READ IT AND PARSE PUT HEREEEE -------------------
+        
+            table.insert(packages, {})
+        end
+
+        result.packages = packages
+
+        return result
+    end
+}
+
 --- parse package
 function parser.parse_pckg(pckg)
     if not pckg.format then return nil, "invalid pckg" end
     local func = parser.pckg[pckg.format]
-    if not func then print("Couldn't parse package in "..pckg.format.." format") end
+    if not func then return nil,"Couldn't parse package in "..pckg.format.." format" end
     return func(pckg)
 end
+
+--- parse repo
+function parser.parse_repo(repo)
+    if not repo.format then return nil, "invalid repo" end
+    local func = parser.repo[repo.format]
+    if not func then return nil,"Couldn't parse repo in "..repo.format.." format" end
+    return func(repo)
+end
+
 
 return parser
