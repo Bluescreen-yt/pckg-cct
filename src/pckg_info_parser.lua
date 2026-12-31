@@ -74,17 +74,27 @@ parser.pckg = { -- parsers for packages
     end
 }
 
-parser.repo = { -- parsers for packages
+parser.repo = { -- parsers for repos
     [1]=function (repo) -- format 1
         local result = {}
+        result.errors = {}
 
-        result.format = result.format
-        result.id = result.id or ""
-        result.base_url = result["base-url"] or ""
+        result.format = repo.format
+        result.id = repo.id or ""
+        result.base_url = repo["base-url"] or ""
         
         local packages = {}
-        for package_name, versions_url do
+        for package_name, versions_url in pairs(repo.packages) do
             -- MAKE REQUEST TO VERSIONS READ IT AND PARSE PUT HEREEEE -------------------
+            local versions_request = http.get(versions_url)
+            if versions_request then
+                
+                
+
+
+            else
+                table.append(result.errors, versions_url)
+            end
         
             table.insert(packages, {})
         end
