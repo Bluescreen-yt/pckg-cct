@@ -1,4 +1,5 @@
 local pckg_info_parser = require('../app/pckg/pckg_info_parser')
+pckg_info_parser.parse_repo()
 
 local file = fs.open('/tests/example_package.json', "r")
 local content = textutils.unserialiseJSON(file.readAll())

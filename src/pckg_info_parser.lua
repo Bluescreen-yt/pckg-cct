@@ -1,9 +1,10 @@
 local parser = {}
 
 parser.pckg = { -- parsers for packages
-    [1]=function (pckg) -- format 1
-
-        -- TO DO: add error handling -bluescreen
+    [1]=function (pckg, args) -- format 1
+        -- IDEA: add path overides (args.package_root, args.root_path) -bluescreen
+    
+        -- TO DO: add more comments
     
         local result = {}
         
@@ -75,9 +76,9 @@ parser.pckg = { -- parsers for packages
 }
 
 parser.repo = { -- parsers for repos
-    [1]=function (repo) -- format 1
+    [1]=function (repo, args) -- format 1
         local result = {}
-        result.errors = {}
+        result.errors = {} -- TODO: add more comments
 
         result.format = repo.format
         result.id = repo.id or ""
@@ -85,18 +86,55 @@ parser.repo = { -- parsers for repos
         
         local packages = {}
         for package_name, versions_url in pairs(repo.packages) do
-            -- MAKE REQUEST TO VERSIONS READ IT AND PARSE PUT HEREEEE -------------------
+            local versions = {}
+
             local versions_request = http.get(versions_url)
             if versions_request then
+                local versions_content =  versions_request.readAll()
+                if not versions_content then
+                    table.append(result.errors, versions_url)
+                    goto repo_parsing_versions_skip_1
+                end
+                versions_content = textutils.unserialise(versions_content)
+                if not versions_content then
+                    table.append(result.errors, versions_url)
+                    goto repo_parsing_versions_skip_1
+                end
                 
-                
+                for _, package_url in ipairs(versions_content["versions"]) do
+                    local package_request = http.get(package_url)
+                    if not package_request then
+                        table.append(result.errors, package_url)
+                        goto repo_parsing_versions_skip_1
+                    end
+                    local package_content = package_request.readAll()
+                    if not package_content then
+                        table.append(result.errors, package_url)
+                        goto repo_parsing_versions_skip_1
+                    end
+                    package_content = textutils.serialiseJSON(package_content)
+                    local package = parser.parse_pckg(package_content)
+                    versions[package.version] = package_url -- versions["1.0.0"] = https://link/to/package.pckg
+                    
+                end
 
+                local latest = "0.0.0"
+                
+                for version, pckg_url in pairs(versions) do
+                    if parser.semver.is_greater_than(version, latest) then -- find latest version
+                        latest = version
+                    end
+                end
+
+                versions.latest = latest
 
             else
                 table.append(result.errors, versions_url)
+                    goto repo_parsing_versions_skip_1
             end
         
-            table.insert(packages, {})
+            packages[package_name] = versions
+            ::repo_parsing_versions_skip_1::
         end
 
         result.packages = packages

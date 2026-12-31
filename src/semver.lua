@@ -33,9 +33,20 @@ function semver_parser.is_valid(semver)
     return false
 end
 
+function semver_parser.is_greater_than(semver_a, semver_b)
+    return semver_parser.is_greater_than_tbl(semver_parser.semver_to_table(semver_a), semver_parser.semver_to_table(semver_b))
+end
+
+function semver_parser.is_less_than(semver_a, semver_b)
+    return semver_parser.is_less_than_tbl(semver_parser.semver_to_table(semver_a), semver_parser.semver_to_table(semver_b))
+end
+
+function semver_parser.is_equal(semver_a, semver_b)
+    return semver_parser.is_equal_tbl(semver_parser.semver_to_table(semver_a), semver_parser.semver_to_table(semver_b))
+end
 
 -- check if semver_a is greater than semver_b
-function semver_parser.is_greater_than(semver_a, semver_b)
+function semver_parser.is_greater_than_tbl(semver_a, semver_b)
     if not (semver_parser.is_valid(semver_a) and semver_parser.is_valid(semver_b)) then -- check if semver_a and semver_b is valid
         return nil, "invalid semver"
     end
@@ -53,7 +64,7 @@ end
 
 
 -- check if semver_a is less than semver_b
-function semver_parser.is_less_than(semver_a, semver_b)
+function semver_parser.is_less_than_tbl(semver_a, semver_b)
     if not (semver_parser.is_valid(semver_a) and semver_parser.is_valid(semver_b)) then -- check if semver_a and semver_b is valid
         return nil, "invalid semver"
     end
@@ -71,7 +82,7 @@ end
 
 
 -- check if semver_a is equal than semver_b
-function semver_parser.is_equal(semver_a, semver_b)
+function semver_parser.is_equal_tbl(semver_a, semver_b)
     if not (semver_parser.is_valid(semver_a) and semver_parser.is_valid(semver_b)) then -- check if semver_a and semver_b is valid
         return nil, "invalid semver"
     end
