@@ -1,4 +1,6 @@
-local pckg_info_parser = require('../app/pckg/pckg_info_parser')
+local pckg = require("/app/pckg/main")
+pckg.require_modules()
+local pckg_info_parser = pckg.pckg_info_parser
 pckg_info_parser.parse_repo()
 
 local file = fs.open('/tests/example_package.json', "r")
