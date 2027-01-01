@@ -1,6 +1,6 @@
 local discover = {}
 
-function discover.crawl_repo_from_url(url)
+function discover._crawl_repo_from_url(url)
     local http_request = http.get(url)
     if not http_request then
         return nil, "couldn't make request"

@@ -25,6 +25,23 @@ function semver_parser.semver_to_table(semver_string)
 end
 
 
+function semver_parser.semver_to_string(semver)
+    if not semver_parser.is_valid(semver) then -- check if semver is valid
+        return nil, "invalid semver"
+    end
+
+    local result = tostring(semver.major).."."..tostring(semver.minor).."."..tostring(semver.patch)
+    if semver.release then
+        result = result.."+"..semver.release
+    end
+    if semver.build then
+        result = result.."-"..semver.build
+    end
+
+    return result -- return
+end
+
+
 --- check if semver is valid
 function semver_parser.is_valid(semver)
     if type(semver)=="table" and type(semver.major)=="number" and type(semver.minor)=="number" and type(semver.patch)=="number" then -- check if semver is table that contains major, minor, patch as number
