@@ -95,35 +95,43 @@ end
 
 
 --- applied aliases from pckg file
-function pckg.apply_aliases_from_pckg(package)
+function pckg.apply_aliases_from_pckg(package, hooks)
     if not pckg._pre_func_module_check() then return end
     if not (package and type(package)=="table") then pckg.utils.print_error("package is missing") return end -- check if package is valid
+    pckg.utils.call_hook(hooks, "on_apply_alias_begin", package)
 
     pckg.utils.print_verbal("applying aliases")
-    for alias, file in pairs(package["aliases"] or {}) do
+    for alias, file in pairs(package["aliases"] or {}) do -- for every alias in package
         pckg.utils.print_verbal("applying alias: "..alias.." for file: "..file)
-        shell.setAlias(alias, "/"..file)
+        shell.setAlias(alias, "/"..file) -- apply alias
+        pckg.utils.call_hook(hooks, "on_apply_alias", alias, "/"..file)
     end
+
+    pckg.utils.call_hook(hooks, "on_apply_alias_end", package)
 end
 
 
 --- removes aliases from pckg file
-function pckg.remove_aliases_from_pckg(package)
+function pckg.remove_aliases_from_pckg(package, hooks)
     if not pckg._pre_func_module_check() then return end
     if not (package and type(package)=="table") then pckg.utils.print_error("package is missing") return end -- check if package is valid
+    pckg.utils.call_hook(hooks, "on_remove_alias_begin", package)
 
     pckg.utils.print_verbal("removing aliases")
     for alias, file in pairs(package["aliases"] or {}) do
         pckg.utils.print_verbal("removing alias: "..alias.." for file: "..file)
         shell.clearAlias(alias)
+        pckg.utils.call_hook(hooks, "on_remove_alias", alias, "/"..file)
     end
+    
+    pckg.utils.call_hook(hooks, "on_remove_alias_end", package)
 end
 
 
 
 --- download files
 --- @param files table
-function pckg._download_files(files, args)
+function pckg._download_files(files, args, hooks)
     if not pckg._pre_func_module_check() then return end
 
     local retries = args.retries or 3
@@ -178,11 +186,11 @@ function pckg._download_files(files, args)
                     pckg.utils.print_verbal(">  WAITING: "..wait_between_tries.." SECONDS")
                     sleep(wait_between_tries)
                 end
-                pckg.utils.call_hook(args, "on_file_retry") -- hook
+                pckg.utils.call_hook(hooks, "on_file_retry") -- hook
                 pckg.utils.print_verbal(">  RETRYING...")
             else
                 if failed then
-                    pckg.utils.call_hook(args, "on_download_error")
+                    pckg.utils.call_hook(hooks, "on_download_error")
                     
                     pckg.utils.print_error(">  FAILED! OUT OF ATTEMPTS")
                     table.insert(errors, file)
@@ -190,7 +198,7 @@ function pckg._download_files(files, args)
 
                 if not failed then file_idx = file_idx + 1 end
                 
-                pckg.utils.call_hook(args, "on_file_finished")
+                pckg.utils.call_hook(hooks, "on_file_finished")
 
                 if wait_between_files>0 then
                     pckg.utils.print_verbal(">  WAITING: "..wait_between_files.." SECONDS")
@@ -199,13 +207,13 @@ function pckg._download_files(files, args)
             end
         end
     end
-    pckg.utils.call_hook(args, "on_download_finished")
+    pckg.utils.call_hook(hooks, "on_download_finished")
     return downloaded_files, errors
 end
 
 --- writes files
 --- @param files table
-function pckg._write_files(files, args)
+function pckg._write_files(files, args, hooks)
     if not pckg._pre_func_module_check() then return end
 
 
@@ -221,7 +229,7 @@ function pckg._write_files(files, args)
         file.write(content)
         file.close()
         idx = idx +1
-        pckg.utils.call_hook(args, "on_file_written")
+        pckg.utils.call_hook(hooks, "on_file_written")
         pckg.utils.print_success(">  file writen succesfuly")
         
     end
@@ -232,7 +240,7 @@ end
 
 --- install package from pckg.json
 --- @param package table
-function pckg.install_from_pckg(package, args)
+function pckg.install_from_pckg(package, args, hooks)
     if not pckg._pre_func_module_check() then return end
 
     args = args or {}
@@ -246,7 +254,7 @@ function pckg.install_from_pckg(package, args)
     local installed_by = args.installed_by or {"user"}  -- what was it installed by?
     local installed_from = args.installed_from or "UNKNOWN" -- link to pckg file
 
-    pckg.utils.call_hook(args, "on_install_begin")
+    pckg.utils.call_hook(hooks, "on_install_begin", package, args)
 
 
     local files, err = pckg._download_files(package.files, args) -- download files
@@ -273,7 +281,7 @@ function pckg.install_from_pckg(package, args)
                 fs.delete(path)
             end
         end
-        pckg.utils.call_hook(args, "on_install_failed", "failed to open file")
+        pckg.utils.call_hook(hooks, "on_install_failed", files)
         return nil, "failed to open file"
     end 
     package.installed_by = installed_by
@@ -289,7 +297,7 @@ function pckg.install_from_pckg(package, args)
         pckg.apply_aliases_from_pckg(package)
     end
 
-    pckg.utils.call_hook(args, "on_install_end")
+    pckg.utils.call_hook(hooks, "on_install_end", package)
 
     return package
 end
@@ -297,7 +305,7 @@ end
 
 --- install package from pckg.json
 --- @param url string
-function pckg.install_from_pckg_url(url, args) -- might later change arguments into named ones using table or something so it looks somewhat readable
+function pckg.install_from_pckg_url(url, args, hooks) -- might later change arguments into named ones using table or something so it looks somewhat readable
     if not pckg._pre_func_module_check() then return end
     args = args or {}
 
@@ -307,6 +315,7 @@ function pckg.install_from_pckg_url(url, args) -- might later change arguments i
 
     if not pckg_request then -- if failed
         pckg.utils.print_verbal("url request failred")
+        pckg.utils.call_hook(hooks, "on_request_failed", url)
         return nil, "failed request"
     end
 
@@ -317,12 +326,14 @@ function pckg.install_from_pckg_url(url, args) -- might later change arguments i
 
     if not json then -- if json error
         pckg.utils.print_verbal("invalid json")
+        pckg.utils.call_hook(hooks, "on_invalid_json", package)
         return nil, "invalid json: "..err
     end
 
     local parsed, err = pckg.pckg_info_parser.parse_pckg(json) -- parse package
     if not parsed then -- if error
         pckg.utils.print_verbal("error parsing info about package")
+        pckg.utils.call_hook(hooks, "on_parsing_error", json)
         return nil, err
     end
 

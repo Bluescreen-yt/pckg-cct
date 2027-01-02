@@ -3,6 +3,10 @@ utils.config = {}
 
 -- used for calling hooks from table
 function utils.call_hook(hooks, hook_name, ...)
+    if not type(hooks)=="table" then
+        return nil, "hooks is not table"
+    end
+
     local func = hooks[hook_name]
     if ( not func ) or type(func)~="function" then -- check if hook exists
         return nil, "hook not found"

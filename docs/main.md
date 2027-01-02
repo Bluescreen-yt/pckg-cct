@@ -1,7 +1,7 @@
 
 
 ## pckg.require_modules(base_path)
-- requires PCKG-essentail modules ( registry.lua, pckg_info_parser.lua, etc ) automaticaly ( from files )
+- requires PCKG-essential modules ( registry.lua, pckg_info_parser.lua, etc ) automaticaly ( from files )
 
 
 
@@ -18,38 +18,42 @@
 
 
 
-### pckg.apply_aliases_from_pckg(package)
+### pckg.apply_aliases_from_pckg(package, hooks)
 - **package**: package file parsed using parser.parse_pckg
 - for each file with alias name will assign alias using shell.setAlias()
+- hooks: on_apply_alias_begin(package) on_apply_alias(alias, file_path) on_apply_alias_end(package)
 
 
 
-
-### pckg.remove_aliases_from_pckg(package)
+### pckg.remove_aliases_from_pckg(package, hooks)
 - **package**: package file parsed using parser.parse_pckg
 - for each file with alias name will clear alias using shell.clearAlias()
+- hooks: on_remove_alias_begin(package) on_remove_alias(alias, file_path) on_remove_alias_end(package)
 
 
 
 
-## pckg.install_from_pckg(package, wait_between_files, retries, wait_between_tries)
+## pckg.install_from_pckg(package, args, hooks)
 - downloads and installs package from pckg ( pckg parsed using parser.parse_pckg from pckg_info_parser.lua )
 - **package**: table from pckg_info_parser.lua
-- for `wait_between_files, retries, wait_between_tries` [check pckg._download_files()](#pckg_download_filesfiles-wait_between_files-retries-wait_between_tries)
+- args and hooks are passed to pckg._download_files and pckg._write_files
+- hooks: on_install_begin(package, args) on_install_failed(files) on_install_end(package)
 
 > [!NOTE]
-> also check [pckg.install_from_pckg_url()](#pckginstall_from_pckg_urlurl-wait_between_files-retries-wait_between_tries)
+> also check [pckg.install_from_pckg_url()](#)
 
 
 
 
-## pckg.install_from_pckg_url(url, wait_between_files, retries, wait_between_tries)
+## pckg.install_from_pckg_url(url, args, hooks)
 - downloads and installs package from url 
 - **url**: url to install package from
-- for `wait_between_files, retries, wait_between_tries` [check pckg._download_files()](#pckg_download_filesfiles-wait_between_files-retries-wait_between_tries)
+- for `wait_between_files, retries, wait_between_tries` [check pckg._download_files()](#)
+- args and hooks are passed to pckg.install_from_pckg
+- hooks: on_request_failed(url) on_invalid_json(package) on_parsing_error(json)
 
 > [!NOTE]
-> also check [pckg.install_from_pckg()](#pckginstall_from_pckgpackage-wait_between_files-retries-wait_between_tries)
+> also check [pckg.install_from_pckg()](#)
 
 
 
