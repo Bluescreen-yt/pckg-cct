@@ -1,6 +1,15 @@
 local utils = {}
 utils.config = {}
 
+-- used for calling hooks from table
+function utils.call_hook(hooks, hook_name, ...)
+    local func = hooks[hook_name]
+    if ( not func ) or type(func)~="function" then -- check if hook exists
+        return nil, "hook not found"
+    end
+
+    return func(...) -- run the hook with args
+end
 
 -- levels enum
 utils.pp_levels = {
@@ -11,9 +20,6 @@ utils.pp_levels = {
     error=4,
     error_code=5,
 }
-
-
-
 
 -- print on verbal level
 function utils.print_verbal(...)

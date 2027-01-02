@@ -126,11 +126,6 @@ end
 function pckg._download_files(files, args)
     if not pckg._pre_func_module_check() then return end
 
-    local _on_download_finished = args._on_download_finished
-    local _on_download_error = args._on_download_error
-    local _on_file_finished = args._on_file_finished
-    local _on_file_retry = args._on_file_retry
-
     local retries = args.retries or 3
     local wait_between_tries = args.wait_between_tries or 5
     local wait_between_files = args.wait_between_files or 0
@@ -183,23 +178,20 @@ function pckg._download_files(files, args)
                     pckg.utils.print_verbal(">  WAITING: "..wait_between_tries.." SECONDS")
                     sleep(wait_between_tries)
                 end
-                if _on_file_retry then
-                    _on_file_retry()
-                end
+                pckg.utils.call_hook(args, "on_file_retry") -- hook
                 pckg.utils.print_verbal(">  RETRYING...")
             else
                 if failed then
-                    if _on_download_error then
-                        _on_download_error()
-                    end
+                    pckg.utils.call_hook(args, "on_download_error")
+                    
                     pckg.utils.print_error(">  FAILED! OUT OF ATTEMPTS")
                     table.insert(errors, file)
                 end
 
                 if not failed then file_idx = file_idx + 1 end
-                if _on_file_finished then
-                    _on_file_finished(file_idx, total_count)
-                end
+                
+                pckg.utils.call_hook(args, "on_file_finished")
+
                 if wait_between_files>0 then
                     pckg.utils.print_verbal(">  WAITING: "..wait_between_files.." SECONDS")
                     sleep(wait_between_files)
@@ -207,10 +199,7 @@ function pckg._download_files(files, args)
             end
         end
     end
-
-    if _on_download_finished then
-        _on_download_finished(downloaded_files, errors)
-    end
+    pckg.utils.call_hook(args, "on_download_finished")
     return downloaded_files, errors
 end
 
@@ -218,7 +207,6 @@ end
 --- @param files table
 function pckg._write_files(files, args)
     if not pckg._pre_func_module_check() then return end
-    local _on_file_written = args._on_file_written
 
 
     pckg.utils.print_verbal("writing files...")
@@ -233,9 +221,7 @@ function pckg._write_files(files, args)
         file.write(content)
         file.close()
         idx = idx +1
-        if _on_file_written then
-            _on_file_written(idx)
-        end
+        pckg.utils.call_hook(args, "on_file_written")
         pckg.utils.print_success(">  file writen succesfuly")
         
     end
@@ -259,13 +245,8 @@ function pckg.install_from_pckg(package, args)
     end
     local installed_by = args.installed_by or {"user"}  -- what was it installed by?
     local installed_from = args.installed_from or "UNKNOWN" -- link to pckg file
-    local _on_install_begin = args._on_install_begin
-    local _on_install_failed = args._on_install_failed
-    local _on_install_end = args._on_install_end
 
-    if _on_install_begin then
-        _on_install_begin()
-    end
+    pckg.utils.call_hook(args, "on_install_begin")
 
 
     local files, err = pckg._download_files(package.files, args) -- download files
@@ -292,7 +273,7 @@ function pckg.install_from_pckg(package, args)
                 fs.delete(path)
             end
         end
-        _on_install_failed("Failed to open file")
+        pckg.utils.call_hook(args, "on_install_failed", "failed to open file")
         return nil, "failed to open file"
     end 
     package.installed_by = installed_by
@@ -308,9 +289,7 @@ function pckg.install_from_pckg(package, args)
         pckg.apply_aliases_from_pckg(package)
     end
 
-    if _on_install_end then
-        _on_install_end()
-    end
+    pckg.utils.call_hook(args, "on_install_end")
 
     return package
 end
@@ -364,13 +343,8 @@ function pckg.remove_from_pckg_id(package_id, args)
     else
         remove_aliases = true
     end
-    local _on_file_removed = args._on_file_removed
-    local _on_remove_begin = args._on_remove_begin
-    local _on_remove_end = args._on_remove_end
 
-    if _on_remove_begin then
-        _on_remove_begin()
-    end
+    pckg.utils.call_hook(args, "on_remove_begin")
 
     local package = pckg.registry.get_installed_by_id(package_id)
     if not package then
@@ -381,9 +355,7 @@ function pckg.remove_from_pckg_id(package_id, args)
         pckg.utils.print_verbal("removing file:", textutils.serialiseJSON(file))
         if fs.exists(file["path"]) and not file["preserve"] then
             fs.delete(file["path"])
-            if _on_file_removed then
-                _on_file_removed()
-            end
+            pckg.utils.call_hook(args, "on_file_removed")
         end
     end
 
@@ -401,9 +373,7 @@ function pckg.remove_from_pckg_id(package_id, args)
         pckg.remove_aliases_from_pckg(package)
     end
 
-    if _on_remove_end then
-        _on_remove_end()
-    end
+    pckg.utils.call_hook(args, "on_remove_end")
 
     return true
 end
